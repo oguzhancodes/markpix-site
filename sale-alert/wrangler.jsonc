@@ -1,0 +1,16 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "markpix-sale-alert",
+  "account_id": "256f0acd1e70e8c6f5906497ca94bf16",
+  "main": "src/index.js",
+  "compatibility_date": "2026-07-03",
+  "observability": {
+    "enabled": true
+  },
+  "send_email": [
+    {
+      "name": "EMAIL",
+      "destination_address": "oguzhan.tanriverdi9@gmail.com"
+    }
+  ]
+}
