@@ -1,0 +1,26 @@
+name: Deploy to Cloudflare
+
+# Her main push'unda siteyi otomatik Cloudflare'e deploy eder.
+# Gerekli repo secret: CLOUDFLARE_API_TOKEN (Settings → Secrets and variables → Actions).
+# Token: Cloudflare → My Profile → API Tokens → "Edit Cloudflare Workers" şablonu.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Deploy to Cloudflare Workers
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          # account_id wrangler.jsonc'ta tanımlı; command varsayılan "deploy"
