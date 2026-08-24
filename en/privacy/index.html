@@ -38,7 +38,7 @@
       <p class="meta">Last updated: 18 May 2026 · Version 2.0</p>
 
       <div class="callout">
-        <strong>In short:</strong> MarkPix keeps your photos and location data on your device. We do not upload them to our servers. Location is only sent to Apple Maps for address resolution, and the response is processed only on your device.
+        <strong>In short:</strong> MarkPix keeps your photos and location data on your device. We do not upload them to our servers. Location is only sent to Apple Maps for address resolution, and the response is processed only on your device. <em>The Android version (Google Play) resolves addresses through Android's system service and handles purchases through Google Play — platform-specific differences are in <a href="#sec-14">section 14</a>.</em>
       </div>
 
       <nav class="toc" aria-label="Table of contents">
@@ -57,6 +57,7 @@
           <li><a href="#sec-11">California Residents (CCPA)</a></li>
           <li><a href="#sec-12">Policy Changes</a></li>
           <li><a href="#sec-13">Contact</a></li>
+          <li><a href="#sec-14">Android Version (Google Play)</a></li>
         </ol>
       </nav>
 
@@ -246,6 +247,7 @@
       <h2 id="sec-12">12. Policy Changes</h2>
       <p>We may update this policy due to changes in applicable laws or new app features. Updates are published on this page with the updated "Last updated" date. Material changes will be notified in-app or by email where reasonably possible.</p>
 
+
       <h2 id="sec-13">13. Contact</h2>
       <p>For any questions, requests or complaints regarding this policy or our processing of personal data:</p>
       <ul>
@@ -256,6 +258,88 @@
       <p style="margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--border); font-size: 13px; color: var(--text-tertiary);">
         This English version is the authoritative reference. Translations into other languages are provided for convenience; in case of discrepancies, this English text prevails.
       </p>
+      <h2 id="sec-14">14. Android Version (Google Play)</h2>
+        <p>In short (Android): The Android version of MarkPix also keeps your photos, location and address data on your device only; no photo, location or address is uploaded to our servers. Address resolution is performed by Android&#x27;s system address service, not Apple Maps. Purchases go through Google Play, not Apple. The Android version contains no Firebase Analytics and no Firebase Crashlytics.</p>
+        <h3>A. Scope of this section</h3>
+        <p>References to &quot;Apple&quot;, &quot;iOS&quot;, &quot;App Store&quot;, &quot;StoreKit&quot;, &quot;MapKit&quot;, &quot;App Tracking Transparency (ATT)&quot; and &quot;Firebase&quot; in the preceding sections of this policy apply to the iOS version of the app only. For the Android version installed from Google Play, the equivalents are described below. The sections on the data controller, your rights, retention, children&#x27;s privacy, CCPA and contact apply to both platforms.</p>
+        <p>App: MarkPix (Android) · Package name: com.markpix.app · Minimum version: Android 9 (API 28)</p>
+        <h3>B. Data processed only on your device (Android)</h3>
+        <p>None of the data below is uploaded to MarkPix servers. The app has no account creation, no sign-in, no cloud backup and no cross-device sync.</p>
+        <ul>
+          <li>Stamped photos: Saved to your device&#x27;s system gallery under &quot;Pictures/MarkPix&quot;.</li>
+          <li>Original (unstamped) copies and thumbnails: Kept only in the app&#x27;s own private storage; other apps on your device cannot read these files.</li>
+          <li>Location data: Latitude, longitude, altitude, accuracy and (if enabled) compass heading.</li>
+          <li>Address information: The short and full address strings corresponding to your location.</li>
+          <li>Projects, tags, notes, attendance (clock-in/out) records and app preferences (language, theme, stamp settings, and fields you enter yourself such as name or company): Stored in the local database on your device (markpix.db) and in local preference files.</li>
+          <li>Integrity digest: A SHA-256 digest is computed on your device for each stamped photo and stored on your device; it is never transmitted.</li>
+        </ul>
+        <p>Two technical notes:</p>
+        <p>1. No EXIF GPS tag is written into the stamped JPEG file. Location appears in the visible stamp burned into the photo and in the local record on your device.</p>
+        <p>2. Because the stamped photo is written to the system gallery, other apps you have granted media permission to — and Google Photos backup if you enabled it — can access those files. That is governed by your device and Google account settings; MarkPix operates no backup service.</p>
+        <h3>C. Location and address resolution (Android)</h3>
+        <ul>
+          <li>Location is obtained from the Google Play services location provider (Fused Location Provider) on your device. The location stream runs only while the camera screen is open and the app is in the foreground; it stops when you leave that screen.</li>
+          <li>The app has no background location permission (ACCESS_BACKGROUND_LOCATION). MarkPix does not collect location in the background, does not start a background location service and keeps no location history.</li>
+          <li>If you grant &quot;approximate location&quot;, the stamp stays approximate as well; the precision choice is entirely yours.</li>
+          <li>Address resolution (reverse geocoding): The coordinate is passed to Android&#x27;s system address service (android.location.Geocoder). That service forwards the request to your device&#x27;s system provider; on devices with Google Play services the request reaches Google&#x27;s geocoding infrastructure and Google&#x27;s privacy policy applies to that processing (policies.google.com/privacy). The request contains only the coordinate and the app language; no photo, name, email, device identifier or any other identifier is attached. The response is processed on your device only.</li>
+          <li>No unnecessary requests are made: Results are cached temporarily on the device, and a new request is made only after at least 15 seconds have passed and you have moved more than 50 metres.</li>
+          <li>If your device has no system address service (some devices without Google services), no address is resolved and the stamp shows coordinates instead.</li>
+          <li>Weather: The Android version contains no weather service; no request is sent to any weather provider.</li>
+        </ul>
+        <h3>D. Data processed via Google Play</h3>
+        <p>The following is handled directly by Google LLC&#x27;s systems; the app is not a party to these processes.</p>
+        <ul>
+          <li>Purchases (Google Play Billing): Pro subscriptions and the Lifetime purchase are made through Google Play. We neither see nor store your payment information; the payment flow takes place entirely inside the Google Play app. Play returns only the purchase state, product ID, purchase token and order number to the app, which are processed on your device to verify your entitlement. The app sends no user or profile identifier to Google. The order number is stored on your device only, so that the same purchase is not counted twice.</li>
+          <li>In-app review (Google Play In-App Review): The app may occasionally open Google Play&#x27;s own rating dialog. The stars you give and any review you write go directly to Google Play; MarkPix cannot see that content. The app only counts on your device that a rating dialog was opened.</li>
+          <li>Google Play Console statistics: Installation, crash/ANR and general usage statistics are collected by the Android system and the Play Store and provided to us as aggregated, anonymous reports. This collection is subject to the Google account and diagnostics settings on your device.</li>
+        </ul>
+        <h3>E. Anonymous usage counter (MarkPix Funnel)</h3>
+        <p>The Android version uses a very narrow, identifier-free event counter to measure where the product actually helps.</p>
+        <ul>
+          <li>Where it goes: To our own endpoint running on Cloudflare Workers (markpix-funnel...workers.dev).</li>
+          <li>What is sent: The event name (e.g. subscription screen shown, purchase completed, daily free limit reached, first photo taken on the device, a feature used for the first time), the app version, the device&#x27;s two-letter country/region code, and short labels such as the event source and plan name. Values such as duration are sent as coarse buckets, never as precise measurements.</li>
+          <li>What is not sent: Photos, location, coordinates, addresses, name, email, phone number, device identifier, advertising ID (AAID), ANDROID_ID, session ID or cookies. The request is sent without cookies and contains no field capable of identifying you or your device.</li>
+          <li>What is stored on the server: Daily aggregates only — (date, app, event, source, plan, version, country) → count. No individual event records, no IP addresses and no user profiles are kept; events from two different users cannot be told apart.</li>
+          <li>How to turn it off: Settings → Data &amp; Privacy → &quot;Anonymous usage statistics&quot;. It is on by default; when you switch it off, no events are sent at all.</li>
+          <li>Legal character: Because these records cannot be linked to an identified or identifiable person, they do not constitute personal data under GDPR Art. 4 or KVKK Art. 3. We offer the choice regardless.</li>
+        </ul>
+        <p>The Android version contains no Firebase Analytics, no Firebase Crashlytics, no Google Analytics, no advertising SDK and no third-party tracking or measurement library. The app contains no advertising, does not read the advertising identifier and performs no cross-app or cross-site tracking. The Android version also has no in-app crash reporting system; crash information reaches us only through Android&#x27;s own mechanism, as aggregated anonymous reports in Google Play Console.</p>
+        <h3>F. Permissions requested on Android, and why</h3>
+        <ul>
+          <li>Camera (CAMERA): To take photos — the app&#x27;s core function.</li>
+          <li>Location (ACCESS_FINE_LOCATION / ACCESS_COARSE_LOCATION): To add GPS data to the stamp, while you are using the app only. If you deny it, the app still works and the location line of the stamp stays empty.</li>
+          <li>Internet and network state (INTERNET, ACCESS_NETWORK_STATE): Google Play billing and, if enabled, the anonymous usage counter.</li>
+          <li>Billing (com.android.vending.BILLING): The Google Play purchase flow.</li>
+          <li>Microphone (RECORD_AUDIO): Only to record audio while recording video, and only requested when you switch to video mode. Audio is embedded directly in the video file; it is not sent to any server and no separate audio file is created. If you decline, video recording still works — it is simply recorded without sound.</li>
+          <li>Write storage (WRITE_EXTERNAL_STORAGE): Only on Android 9 (API 28) devices, to save the photo to the gallery. It is not requested on Android 10 and above.</li>
+        </ul>
+        <p>Permissions the app does not request: Gallery/media read, contacts, calendar, phone state, background location, notifications, advertising identifier.</p>
+        <h3>G. Data security and backup (Android)</h3>
+        <ul>
+          <li>App data (original photo copies, thumbnails, database, settings) is kept in the app&#x27;s private storage area, protected by Android&#x27;s app sandboxing and device encryption.</li>
+          <li>App data is excluded from Google Drive automatic backup (android:allowBackup=&quot;false&quot;). Your local database containing location data is not backed up to Google servers.</li>
+          <li>Because we store no photo, location or address data on our servers, there is no server-breach exposure for that data.</li>
+          <li>All network traffic leaving the device uses HTTPS/TLS.</li>
+          <li>Sharing a photo, a PDF report or a CSV attendance sheet happens only through the system share sheet that you initiate; you choose the destination app. The shared text may include the photo&#x27;s address, coordinates and a Google Maps link — you decide who receives it.</li>
+        </ul>
+        <h3>H. Legal bases for processing (Android)</h3>
+        <ul>
+          <li>Contract (GDPR Art. 6(1)(b); KVKK Art. 5/2-c): Stamping GPS data onto your photos, the gallery, PDF reports and exports — the functions you requested.</li>
+          <li>Consent (GDPR Art. 6(1)(a); KVKK Art. 5/1): Camera and location permissions. You may revoke them at any time via Android Settings → Apps → MarkPix → Permissions.</li>
+          <li>Legitimate interests (GDPR Art. 6(1)(f); KVKK Art. 5/2-f): The anonymous usage counter and the aggregated statistics from Google Play Console, for improving the app&#x27;s quality and stability. You can disable the usage counter in Settings.</li>
+          <li>Legal obligation (GDPR Art. 6(1)(c)): Compliance with tax and consumer-protection law.</li>
+        </ul>
+        <h3>I. International data transfers (Android)</h3>
+        <p>Your photos, location and address data are not transferred abroad; they never leave your device. Beyond that: address resolution requests are processed by your device&#x27;s system provider (Google on devices with Google Play services), purchases by Google Play, and the identifier-free counter records on Cloudflare infrastructure. This processing may take place on servers in various countries, including the European Union and the United States. Google and Cloudflare provide Standard Contractual Clauses (SCC) and equivalent safeguards for such transfers.</p>
+        <h3>J. Exercising your rights (Android)</h3>
+        <ul>
+          <li>Settings → Data &amp; Privacy → &quot;Delete all photos&quot;: Deletes the stamped photos on your device, the original copies, thumbnails, local database records (photos, projects, attendance) and the personal fields you entered (name, company, note, manual location, field of work). Your subscription entitlement is preserved, because it is verified by Google Play and deleting it would strip a right you legitimately hold.</li>
+          <li>Uninstalling the app deletes everything in the app&#x27;s private storage. Stamped photos saved to the system gallery remain on the device; you can delete them from your gallery or file manager.</li>
+          <li>Records in the anonymous usage counter cannot be linked to any individual, so an individual deletion request cannot technically be fulfilled; those records are nothing more than identifier-free daily totals. You can switch the counter off entirely in Settings.</li>
+          <li>For any other request: support@getmarkpix.com (KVKK: 30 days, GDPR/LGPD: 30 days, CCPA: 45 days).</li>
+        </ul>
+        <p>K. Not present in the Android version</p>
+        <p>Advertising and advertising identifiers · Firebase Analytics / Crashlytics · third-party tracking or measurement SDKs · account creation and sign-in · cloud backup or cross-device sync · push notifications · reading photos from your gallery · background location tracking.</p>
     </div>
   </main>
 

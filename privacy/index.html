@@ -38,7 +38,7 @@
       <p class="meta">Son güncelleme: 18 Mayıs 2026 · Versiyon 2.0</p>
 
       <div class="callout">
-        <strong>Kısa özet:</strong> MarkPix, çektiğin fotoğrafları ve konum bilgilerini cihazında tutar. Sunucumuza fotoğraf yüklenmez. Konum sadece adres tespiti için Apple Haritalar'a sorulur ve cevap yine sadece cihazında işlenir.
+        <strong>Kısa özet:</strong> MarkPix, çektiğin fotoğrafları ve konum bilgilerini cihazında tutar. Sunucumuza fotoğraf yüklenmez. Konum sadece adres tespiti için Apple Haritalar'a sorulur ve cevap yine sadece cihazında işlenir. <em>Android sürümü (Google Play) adres çözümlemeyi Android'in sistem servisiyle yapar ve satın alma Google Play üzerinden yürür — platforma özel farklar <a href="#sec-14">14. bölümde</a>.</em>
       </div>
 
       <nav class="toc" aria-label="İçindekiler">
@@ -57,6 +57,7 @@
           <li><a href="#sec-11">California Sakinleri (CCPA)</a></li>
           <li><a href="#sec-12">Politika Değişiklikleri</a></li>
           <li><a href="#sec-13">İletişim</a></li>
+          <li><a href="#sec-14">Android Sürümü (Google Play)</a></li>
         </ol>
       </nav>
 
@@ -246,6 +247,7 @@
       <h2 id="sec-12">12. Politika Değişiklikleri</h2>
       <p>Bu politikayı değişen yasal şartlar veya uygulama özellikleri nedeniyle güncelleyebiliriz. Güncellemeler bu sayfada "Son güncelleme" tarihi ile birlikte yayımlanır. Önemli değişiklikler uygulama içinde veya makul olduğu ölçüde e-posta ile bildirilir.</p>
 
+
       <h2 id="sec-13">13. İletişim</h2>
       <p>Bu politika ve kişisel veri işlemeleri hakkında her türlü soru, talep ve şikâyet için:</p>
       <ul>
@@ -256,6 +258,88 @@
       <p style="margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--border); font-size: 13px; color: var(--text-tertiary);">
         Yetkili metin İngilizce versiyondur. Diğer dillere yapılan çeviriler kolaylık amaçlı sağlanır; uyuşmazlık halinde İngilizce metin geçerlidir.
       </p>
+      <h2 id="sec-14">14. Android Sürümü (Google Play)</h2>
+        <p>Kısa özet (Android): MarkPix&#x27;in Android sürümü de fotoğraflarını, konum ve adres bilgilerini yalnızca cihazında tutar; sunucumuza fotoğraf, konum veya adres yüklenmez. Adres çözümleme Apple Haritalar ile değil, Android&#x27;in sistem adres servisiyle yapılır. Satın alma Apple değil Google Play üzerinden yürür. Android sürümünde Firebase Analytics ve Firebase Crashlytics bulunmaz.</p>
+        <h3>A. Bu bölümün kapsamı</h3>
+        <p>Bu politikanın önceki bölümlerinde geçen &quot;Apple&quot;, &quot;iOS&quot;, &quot;App Store&quot;, &quot;StoreKit&quot;, &quot;MapKit&quot;, &quot;App Tracking Transparency (ATT)&quot; ve &quot;Firebase&quot; ifadeleri yalnızca uygulamanın iOS sürümü için geçerlidir. Google Play&#x27;den kurduğun Android sürümünde bu servislerin karşılıkları aşağıda anlatılmıştır. Veri sorumlusu, kullanıcı hakları, saklama süreleri, çocukların gizliliği, CCPA ve iletişim bölümleri her iki platform için ortaktır.</p>
+        <p>Uygulama: MarkPix (Android) · Paket adı: com.markpix.app · En düşük sürüm: Android 9 (API 28)</p>
+        <h3>B. Sadece cihazında işlenen veriler (Android)</h3>
+        <p>Aşağıdaki verilerin hiçbiri MarkPix sunucularına yüklenmez. Uygulamada hesap oluşturma, giriş, bulut yedekleme veya cihazlar arası senkronizasyon yoktur.</p>
+        <ul>
+          <li>Damgalı fotoğraflar: Cihazının sistem galerisine &quot;Pictures/MarkPix&quot; klasörüne kaydedilir.</li>
+          <li>Orijinal (damgasız) kopyalar ve küçük resimler: Yalnızca uygulamanın kendi özel klasöründe tutulur; cihazdaki diğer uygulamalar bu dosyaları okuyamaz.</li>
+          <li>Konum verileri: Enlem, boylam, rakım, hassasiyet ve (açıksa) pusula yönü.</li>
+          <li>Adres bilgisi: Konuma karşılık gelen kısa ve tam adres metni.</li>
+          <li>Projeler, etiketler, notlar, mesai (giriş–çıkış) kayıtları ve uygulama tercihlerin (dil, tema, damga ayarları, ad/şirket bilgisi gibi kendi girdiğin alanlar): Cihazdaki yerel veritabanında (markpix.db) ve yerel tercih dosyalarında saklanır.</li>
+          <li>Bütünlük özeti: Her damgalı fotoğraf için cihazda bir SHA-256 özeti hesaplanır ve cihazda saklanır; hiçbir yere gönderilmez.</li>
+        </ul>
+        <p>İki teknik not:</p>
+        <p>1. Damgalı JPEG dosyasına EXIF GPS etiketi yazılmaz. Konum bilgisi, fotoğrafın üzerine basılan görünür damgada ve cihazındaki yerel kayıtta bulunur.</p>
+        <p>2. Damgalı fotoğraf sistem galerisine yazıldığı için, medya izni verdiğin diğer uygulamalar ve senin açtığın Google Fotoğraflar yedeklemesi bu dosyalara erişebilir. Bu, senin cihaz ve Google hesabı ayarlarındır; MarkPix&#x27;in bir yedekleme hizmeti yoktur.</p>
+        <h3>C. Konum ve adres çözümleme (Android)</h3>
+        <ul>
+          <li>Konum, cihazındaki Google Play Hizmetleri&#x27;nin konum servisinden (Fused Location Provider) alınır. Konum akışı yalnızca kamera ekranı açık ve uygulama ön plandayken çalışır; ekrandan çıktığında durdurulur.</li>
+          <li>Uygulamanın arka plan konum izni (ACCESS_BACKGROUND_LOCATION) yoktur. MarkPix arka planda konum toplamaz, arka planda çalışan bir konum servisi başlatmaz, konum geçmişi tutmaz.</li>
+          <li>Konum izni verirken &quot;yaklaşık konum&quot;u seçersen damga da yaklaşık kalır; hassasiyet tercihi tamamen sende.</li>
+          <li>Adres çözümleme (ters geocoding): Koordinat, Android&#x27;in sistem adres servisine (android.location.Geocoder) verilir. Bu servis sorguyu cihazın sistem sağlayıcısına iletir; Google Play Hizmetleri bulunan cihazlarda sorgu Google&#x27;ın adres çözümleme altyapısına gider ve bu işleme Google&#x27;ın gizlilik politikası uygulanır (policies.google.com/privacy). Sorgu yalnızca koordinatı ve uygulama dilini içerir; fotoğraf, ad, e-posta, cihaz kimliği veya başka bir tanımlayıcı eklenmez. Gelen cevap yalnızca cihazında işlenir.</li>
+          <li>Gereksiz sorgu yapılmaz: Sonuçlar cihazda geçici olarak önbelleğe alınır; yeni sorgu ancak en az 15 saniye geçtiyse ve 50 metreden fazla hareket ettiysen yapılır.</li>
+          <li>Cihazında sistem adres servisi yoksa (Google servisleri bulunmayan bazı cihazlar) adres çözülmez ve damgada koordinat gösterilir.</li>
+          <li>Hava durumu: Android sürümünde hava durumu servisi bulunmamaktadır; hiçbir hava durumu sağlayıcısına sorgu gönderilmez.</li>
+        </ul>
+        <h3>D. Google Play üzerinden işlenen veriler</h3>
+        <p>Aşağıdaki işlemler doğrudan Google LLC&#x27;nin sistemleri tarafından yürütülür; uygulama bu süreçlerin tarafı değildir.</p>
+        <ul>
+          <li>Satın alma (Google Play Faturalandırma): Pro abonelik ve Ömür Boyu satın alımı Google Play üzerinden yapılır. Ödeme bilgilerini görmez ve saklamayız; ödeme akışı tamamen Google Play uygulamasının içinde gerçekleşir. Play uygulamaya yalnızca satın almanın durumunu, ürün kimliğini, satın alma jetonunu ve sipariş numarasını döndürür; bu bilgiler abonelik hakkını doğrulamak için cihazında işlenir. Uygulama Google&#x27;a kullanıcı veya profil kimliği göndermez. Sipariş numarası, aynı satın almanın iki kez sayılmaması için yalnızca cihazında saklanır.</li>
+          <li>Uygulama içi değerlendirme (Google Play In-App Review): Uygulama zaman zaman Google Play&#x27;in kendi puanlama penceresini açabilir. Verdiğin yıldız ve yazdığın yorum doğrudan Google Play&#x27;e gider; MarkPix bu içeriği göremez. Uygulama yalnızca &quot;puanlama penceresi açıldı&quot; bilgisini cihazında sayar.</li>
+          <li>Google Play Console istatistikleri: İndirme, çökme (crash/ANR) ve genel kullanım istatistikleri Android sistemi ve Play Store tarafından toplanır ve bize toplu, anonim raporlar olarak sunulur. Bu toplama cihazındaki Google hesabı/tanılama ayarlarına tabidir.</li>
+        </ul>
+        <h3>E. Kimliksiz kullanım sayacı (MarkPix Funnel)</h3>
+        <p>Android sürümü, ürünün hangi noktalarda işe yaradığını ölçmek için çok dar kapsamlı ve kimliksiz bir olay sayacı kullanır.</p>
+        <ul>
+          <li>Nereye gider: Cloudflare Workers üzerinde çalışan kendi uç noktamıza (markpix-funnel...workers.dev).</li>
+          <li>Ne gönderilir: Olayın adı (örn. abonelik ekranı görüntülendi, satın alma tamamlandı, günlük ücretsiz limit doldu, cihazın ilk fotoğrafı çekildi, bir özellik ilk kez kullanıldı), uygulama sürümü, cihazın iki harfli ülke/bölge kodu ve olayın kaynağı ile plan adı gibi kısa etiketler. Süre gibi bilgiler hassas değer olarak değil, kaba aralık olarak gönderilir.</li>
+          <li>Ne gönderilmez: Fotoğraf, konum, koordinat, adres, ad, e-posta, telefon, cihaz kimliği, reklam kimliği (AAID), ANDROID_ID, oturum kimliği, çerez. İstek çerezsiz gönderilir; kullanıcıyı veya cihazı tanımlayacak hiçbir alan içermez.</li>
+          <li>Sunucuda ne saklanır: Yalnızca günlük toplamlar — (tarih, uygulama, olay, kaynak, plan, sürüm, ülke) → adet. Tekil olay kaydı, IP adresi veya kullanıcı profili tutulmaz; iki farklı kullanıcının olayları birbirinden ayırt edilemez.</li>
+          <li>Nasıl kapatılır: Ayarlar → Veri ve Gizlilik → &quot;Anonim kullanım istatistikleri&quot;. Varsayılan olarak açıktır; kapattığında hiçbir olay gönderilmez.</li>
+          <li>Hukuki nitelik: Bu kayıtlar kimliği belirli veya belirlenebilir bir kişiyle ilişkilendirilemediğinden KVKK m.3 ve GDPR m.4 anlamında kişisel veri niteliği taşımaz. Buna rağmen tercih hakkını sana sunuyoruz.</li>
+        </ul>
+        <p>Android sürümünde Firebase Analytics, Firebase Crashlytics, Google Analytics, herhangi bir reklam SDK&#x27;sı veya üçüncü taraf takip/ölçüm kitaplığı bulunmamaktadır. Uygulama reklam içermez, reklam kimliği okumaz, çapraz uygulama veya çapraz site takibi yapmaz. Android sürümünde uygulama içi çökme raporlama sistemi de yoktur; çökme bilgisi yalnızca Android&#x27;in kendi mekanizmasıyla Google Play Console&#x27;a toplu ve anonim olarak yansır.</p>
+        <h3>F. Android&#x27;de istenen izinler ve gerekçeleri</h3>
+        <ul>
+          <li>Kamera (CAMERA): Fotoğraf çekmek — uygulamanın çekirdek işlevi.</li>
+          <li>Konum (ACCESS_FINE_LOCATION / ACCESS_COARSE_LOCATION): Fotoğrafa GPS damgası basmak. Yalnızca uygulamayı kullanırken. İzni vermezsen uygulama çalışmaya devam eder, damgada konum satırı boş kalır.</li>
+          <li>İnternet ve ağ durumu (INTERNET, ACCESS_NETWORK_STATE): Google Play faturalandırması ve (açıksa) kimliksiz kullanım sayacı.</li>
+          <li>Faturalandırma (com.android.vending.BILLING): Google Play satın alma akışı.</li>
+          <li>Mikrofon (RECORD_AUDIO): Yalnızca video kaydında sesi kaydetmek için ve yalnızca video moduna geçtiğinde istenir. Ses doğrudan video dosyasının içine gömülür; sunucuya gönderilmez, ayrı bir ses dosyası oluşturulmaz. İzni vermezsen video kaydı çalışmaya devam eder, yalnızca sessiz kaydedilir.</li>
+          <li>Depolamaya yazma (WRITE_EXTERNAL_STORAGE): Yalnızca Android 9 (API 28) cihazlarda, fotoğrafı galeriye kaydetmek için. Android 10 ve üzerinde bu izin istenmez.</li>
+        </ul>
+        <p>Uygulamanın istemediği izinler: Galeri/medya okuma, rehber, takvim, telefon durumu, arka plan konumu, bildirimler, kişiselleştirilmiş reklam kimliği.</p>
+        <h3>G. Veri güvenliği ve yedekleme (Android)</h3>
+        <ul>
+          <li>Uygulama verisi (orijinal fotoğraf kopyaları, küçük resimler, veritabanı, ayarlar) cihazın uygulamaya özel alanında tutulur; Android&#x27;in uygulama izolasyonu ve cihaz şifrelemesi ile korunur.</li>
+          <li>Uygulama verisi Google Drive otomatik yedeklemesine dâhil edilmez (android:allowBackup=&quot;false&quot;). Konum içeren yerel veritabanın Google sunucularına yedeklenmez.</li>
+          <li>Sunucularımızda fotoğraf, konum veya adres verisi tutulmadığı için sunucu sızıntısı riski bulunmamaktadır.</li>
+          <li>Cihazdan çıkan tüm ağ trafiği HTTPS/TLS üzerinden gerçekleşir.</li>
+          <li>Fotoğraf, PDF rapor veya CSV mesai çizelgesi paylaşımı yalnızca senin başlattığın sistem paylaşım penceresiyle olur; hedef uygulamayı sen seçersin. Paylaşım metni fotoğrafın adresini, koordinatını ve bir Google Haritalar bağlantısını içerebilir; bu içeriği kime gönderdiğine sen karar verirsin.</li>
+        </ul>
+        <h3>H. İşlemenin hukuki dayanağı (Android)</h3>
+        <ul>
+          <li>Sözleşme (GDPR m.6/1-b; KVKK m.5/2-c): Fotoğrafa GPS damgası basmak, galeri, PDF rapor ve dışa aktarma gibi talep ettiğin işlevler.</li>
+          <li>Açık rıza (GDPR m.6/1-a; KVKK m.5/1): Kamera ve konum izinleri. Android Ayarlar → Uygulamalar → MarkPix → İzinler üzerinden istediğin zaman geri alabilirsin.</li>
+          <li>Meşru menfaat (GDPR m.6/1-f; KVKK m.5/2-f): Kimliksiz kullanım sayacı ve Google Play Console&#x27;un toplu istatistikleri — uygulamanın geliştirilmesi ve kararlılığı için. Kullanım sayacını Ayarlar&#x27;dan kapatabilirsin.</li>
+          <li>Yasal yükümlülük (GDPR m.6/1-c): Vergi ve tüketici mevzuatına uyum.</li>
+        </ul>
+        <h3>I. Yurtdışına veri aktarımı (Android)</h3>
+        <p>Fotoğrafların, konumun ve adres bilgin yurtdışına aktarılmaz; cihazından çıkmaz. Bunun dışında: adres çözümleme sorguları cihazın sistem sağlayıcısı (Google Play Hizmetleri bulunan cihazlarda Google) tarafından, satın alma işlemleri Google Play tarafından, kimliksiz sayaç kayıtları ise Cloudflare altyapısında işlenir. Bu işlemeler Avrupa Birliği ve Amerika Birleşik Devletleri dâhil farklı ülkelerdeki sunucularda gerçekleşebilir. Google ve Cloudflare, bu aktarımlar için Standart Sözleşme Hükümleri (SCC) ve eşdeğer koruma mekanizmaları sunar.</p>
+        <h3>J. Haklarını kullanma (Android)</h3>
+        <ul>
+          <li>Ayarlar → Veri ve Gizlilik → &quot;Tüm fotoğrafları sil&quot;: Cihazdaki damgalı fotoğraflar, orijinal kopyalar, küçük resimler, yerel veritabanı kayıtları (fotoğraf, proje, mesai) ve kendi girdiğin kişisel alanlar (ad, şirket, not, manuel konum, sektör tercihi) silinir. Abonelik hakkın korunur; çünkü onu Google Play doğrular ve silmek meşru hakkını koparırdı.</li>
+          <li>Uygulamayı kaldırmak, uygulamanın özel alanındaki tüm veriyi siler. Sistem galerisine kaydedilmiş damgalı fotoğraflar cihazda kalır; onları galeri veya dosya yöneticisinden silebilirsin.</li>
+          <li>Kimliksiz kullanım sayacındaki kayıtlar kimseyle ilişkilendirilemediği için bireysel silme talebi teknik olarak karşılanamaz; bu kayıtlar kimliksiz günlük toplamlardan ibarettir. Sayacı Ayarlar&#x27;dan tamamen kapatabilirsin.</li>
+          <li>Diğer talepler için: support@getmarkpix.com (KVKK: 30 gün, GDPR/LGPD: 30 gün, CCPA: 45 gün).</li>
+        </ul>
+        <p>K. Android sürümünde bulunmayanlar</p>
+        <p>Reklam ve reklam kimliği · Firebase Analytics / Crashlytics · üçüncü taraf takip veya ölçüm SDK&#x27;sı · hesap oluşturma ve giriş · bulut yedekleme veya cihazlar arası senkronizasyon · push bildirimi · galeriden fotoğraf okuma · arka planda konum takibi.</p>
     </div>
   </main>
 
