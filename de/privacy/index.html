@@ -36,10 +36,10 @@
   <main class="legal">
     <div class="legal-container">
       <h1>Datenschutzerklärung</h1>
-      <p class="meta">Letzte Aktualisierung: 18. Mai 2026 · Version 2.0</p>
+      <p class="meta">Letzte Aktualisierung: 22. November 2026 · Version 2.1</p>
 
       <div class="callout">
-        <strong>Kurzfassung:</strong> MarkPix speichert Ihre Fotos und Standortdaten auf Ihrem Gerät. Wir laden sie nicht auf unsere Server hoch. Der Standort wird nur an Apple Maps zur Adressauflösung gesendet, und die Antwort wird ausschließlich auf Ihrem Gerät verarbeitet.
+        <strong>Kurzfassung:</strong> MarkPix speichert Ihre Fotos und Standortdaten auf Ihrem Gerät. Wir laden sie nicht auf unsere Server hoch. Der Standort wird zur Adressauflösung an Apple Maps gesendet. Ist im Stempel das Wetterfeld aktiv (in der Vorlage „Klassisch“ standardmäßig an, abschaltbar), wird Ihr ungefährer Standort (auf ~1 km gerundete Koordinate) für das Wetter an Open-Meteo gesendet. Die Antworten werden ausschließlich auf Ihrem Gerät verarbeitet. <em>Die Android-Version (Google Play) ist in <a href="#sec-14">Abschnitt 14</a> beschrieben.</em>
       </div>
 
       <nav class="toc" aria-label="Inhaltsverzeichnis">
@@ -58,6 +58,7 @@
           <li><a href="#sec-11">Einwohner Kaliforniens (CCPA)</a></li>
           <li><a href="#sec-12">Änderungen der Richtlinie</a></li>
           <li><a href="#sec-13">Kontakt</a></li>
+          <li><a href="#sec-14">Android-Version (Google Play)</a></li>
         </ol>
       </nav>
 
@@ -130,8 +131,8 @@
       <h3>5.3 Apple Inc. — Push-Benachrichtigungen</h3>
       <p>Die App sendet derzeit keine Push-Benachrichtigungen. Falls sich dies ändert, wird diese Richtlinie aktualisiert.</p>
 
-      <h3>5.4 Wetterdienst</h3>
-      <p>Wenn die Wetterstempel-Funktion aktiviert ist, werden Ihre Koordinaten als anonyme Anfrage an einen Wetterdatenanbieter gesendet. Keine personenbezogene Kennung wird angehängt.</p>
+      <h3>5.4 Wetter — Open-Meteo</h3>
+      <p>Ist im Stempel das Wetterfeld aktiv (in der Vorlage „Klassisch“ standardmäßig an), wird Ihr <strong>ungefährer Standort</strong> (auf ~1 km gerundete Koordinate) an den Wetterdienst Open-Meteo (open-meteo.com) gesendet, um Temperatur und Wetterlage abzurufen. Ihre genaue Koordinate wird nicht übermittelt; Name, E-Mail, Gerätekennung oder sonstige Kennungen werden nicht angehängt. Sie können das Wetterfeld unter Einstellungen → Stempel abschalten; solange es aus ist, wird Ihr Standort an keinen Wetterdienst gesendet. Nutzungsbedingungen von Open-Meteo: <a href="https://open-meteo.com/en/terms" target="_blank" rel="noopener">open-meteo.com/en/terms</a></p>
 
       <h2 id="sec-6">6. Aufbewahrungsfristen</h2>
       <ul>
@@ -198,7 +199,7 @@
       <p>Für Datenlöschanfragen oder Bedenken zum Kinderdatenschutz kontaktieren Sie uns unter <a href="mailto:support@getmarkpix.com">support@getmarkpix.com</a>.</p>
 
       <h2 id="sec-10">10. Internationale Datenübermittlung</h2>
-      <p>Daten auf dem Gerät verlassen das Gerät nicht. Anfragen an Apple-Dienste und Kauftransaktionen können auf Apples Infrastruktur in der Europäischen Union und/oder den Vereinigten Staaten verarbeitet werden. Apple stellt Standardvertragsklauseln (SCC) und andere von der Europäischen Kommission genehmigte Garantien für solche Übermittlungen bereit.</p>
+      <p>Daten auf dem Gerät verlassen das Gerät nicht. Anfragen an Apple-Dienste und Kauftransaktionen können auf Apples Infrastruktur in der Europäischen Union und/oder den Vereinigten Staaten verarbeitet werden. Apple stellt Standardvertragsklauseln (SCC) und andere von der Europäischen Kommission genehmigte Garantien für solche Übermittlungen bereit. Ist im Stempel das Wetterfeld aktiv, wird die Abfrage mit dem ungefähren Standort (~1 km) auf den Servern von Open-Meteo verarbeitet.</p>
 
       <h2 id="sec-11">11. Einwohner Kaliforniens (CCPA / CPRA)</h2>
       <p>Wenn Sie Einwohner Kaliforniens sind, haben Sie zusätzliche Rechte gemäß CCPA/CPRA:</p>
@@ -225,6 +226,20 @@
       <p style="margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--border); font-size: 13px; color: var(--text-tertiary);">
         Die englische Fassung ist die verbindliche Referenz. Übersetzungen in andere Sprachen werden ausschließlich zur Bequemlichkeit bereitgestellt; bei Abweichungen hat der englische Text Vorrang.
       </p>
+
+      <h2 id="sec-14">14. Android-Version (Google Play)</h2>
+      <p>Die Abschnitte 1–13 beschreiben die iOS-Version. Für die Android-Version aus Google Play gilt dasselbe mit folgenden Unterschieden. Die ausführliche Fassung finden Sie in der <a href="/en/privacy#sec-14">englischen Richtlinie</a>.</p>
+      <ul>
+        <li><strong>Auf dem Gerät:</strong> Fotos, Originalkopien, Standort-, Adress-, Projekt- und Anwesenheitsdaten bleiben auf Ihrem Gerät. Es gibt kein Konto, keine Cloud-Sicherung und keine Synchronisierung.</li>
+        <li><strong>Standort:</strong> Wird nur abgefragt, solange der Kamerabildschirm geöffnet ist und die App im Vordergrund läuft. Die App hat keine Berechtigung für den Standort im Hintergrund.</li>
+        <li><strong>Adressauflösung:</strong> Über den Adressdienst des Android-Systems (auf Geräten mit Google Play-Diensten über Google). Gesendet werden nur die Koordinate und die App-Sprache.</li>
+        <li><strong>Wetter (Open-Meteo):</strong> Ist das Wetterfeld aktiv (in der Vorlage „Klassisch“ standardmäßig an), wird Ihr ungefährer Standort (auf ~1 km gerundete Koordinate) per HTTPS an Open-Meteo gesendet — ohne Gerätekennung, Werbe-ID oder Cookie. Abschalten unter Einstellungen → Stempel → Sichtbare Felder; dann wird keine Wetteranfrage gesendet.</li>
+        <li><strong>Karte:</strong> Die Minikarte im Stempel ist in der Android-Version derzeit nicht aktiv; es werden keine Anfragen an Kartenanbieter Dritter (auch nicht an Google Maps) gesendet. Wird sie später aktiviert, kommen die Kartenkacheln von einem von MarkPix selbst betriebenen Kachelserver, und diese Richtlinie wird vorher aktualisiert.</li>
+        <li><strong>Käufe:</strong> Laufen über Google Play Billing. Zahlungsdaten sehen und speichern wir nicht.</li>
+        <li><strong>Anonymer Nutzungszähler:</strong> Ein kennungsfreier Ereigniszähler (z. B. „Abo-Bildschirm angezeigt“) an unseren eigenen Endpunkt auf Cloudflare Workers. Gespeichert werden nur tägliche Gesamtzahlen — keine Einzelereignisse, keine IP-Adresse, keine Geräte- oder Werbe-ID, kein Standort. Abschaltbar unter Einstellungen → Daten und Datenschutz.</li>
+        <li><strong>Mikrofon:</strong> Nur für den Ton von Videoaufnahmen; der Ton wird in die Videodatei eingebettet und nicht an Server gesendet. Ohne die Berechtigung werden Videos ohne Ton aufgenommen.</li>
+        <li><strong>Nicht enthalten:</strong> Werbung, Werbe-ID, Firebase Analytics/Crashlytics oder andere Tracking-SDKs Dritter.</li>
+      </ul>
     </div>
   </main>
 

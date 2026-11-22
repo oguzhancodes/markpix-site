@@ -36,10 +36,10 @@
   <main class="legal">
     <div class="legal-container">
       <h1>Politique de confidentialité</h1>
-      <p class="meta">Dernière mise à jour : 18 mai 2026 · Version 2.0</p>
+      <p class="meta">Dernière mise à jour : 22 novembre 2026 · Version 2.1</p>
 
       <div class="callout">
-        <strong>En bref :</strong> MarkPix conserve vos photos et données de localisation sur votre appareil. Nous ne les téléchargeons pas sur nos serveurs. La localisation est uniquement envoyée à Apple Maps pour la résolution d'adresse, et la réponse est traitée uniquement sur votre appareil.
+        <strong>En bref :</strong> MarkPix conserve vos photos et données de localisation sur votre appareil. Nous ne les téléchargeons pas sur nos serveurs. La localisation est envoyée à Apple Maps pour déterminer l'adresse. Si le champ météo du tampon est activé (il l'est par défaut dans le modèle Classique et peut être désactivé), votre position approximative (coordonnée arrondie à ~1 km) est envoyée à Open-Meteo pour obtenir la météo. Les réponses sont traitées uniquement sur votre appareil. <em>La version Android (Google Play) est décrite à la <a href="#sec-14">section 14</a>.</em>
       </div>
 
       <nav class="toc" aria-label="Table des matières">
@@ -58,6 +58,7 @@
           <li><a href="#sec-11">Résidents de Californie (CCPA)</a></li>
           <li><a href="#sec-12">Modifications de la politique</a></li>
           <li><a href="#sec-13">Contact</a></li>
+          <li><a href="#sec-14">Version Android (Google Play)</a></li>
         </ol>
       </nav>
 
@@ -130,8 +131,8 @@
       <h3>5.3 Apple Inc. — Notifications push</h3>
       <p>L'app n'envoie actuellement pas de notifications push. Si cela change, cette politique sera mise à jour.</p>
 
-      <h3>5.4 Service météorologique</h3>
-      <p>Lorsque la fonction de tampon météo est activée, vos coordonnées sont envoyées à un fournisseur de données météorologiques comme requête anonyme. Aucun identifiant personnel n'est joint.</p>
+      <h3>5.4 Météo — Open-Meteo</h3>
+      <p>Si le champ météo du tampon est activé (il l'est par défaut dans le modèle Classique), votre <strong>position approximative</strong> (coordonnée arrondie à ~1 km) est envoyée au service météo Open-Meteo (open-meteo.com) pour obtenir la température et les conditions. Votre coordonnée exacte n'est pas transmise, et aucun nom, e-mail, identifiant d'appareil ou autre identifiant n'est joint. Vous pouvez désactiver le champ météo dans Réglages → Tampon ; tant qu'il est désactivé, votre position n'est envoyée à aucun service météo. Conditions d'Open-Meteo : <a href="https://open-meteo.com/en/terms" target="_blank" rel="noopener">open-meteo.com/en/terms</a></p>
 
       <h2 id="sec-6">6. Conservation des données</h2>
       <ul>
@@ -198,7 +199,7 @@
       <p>Pour les demandes de suppression de données ou les préoccupations concernant la confidentialité des enfants, contactez-nous à <a href="mailto:support@getmarkpix.com">support@getmarkpix.com</a>.</p>
 
       <h2 id="sec-10">10. Transferts internationaux de données</h2>
-      <p>Les données sur l'appareil ne quittent pas l'appareil. Les requêtes aux services Apple et les transactions d'achat peuvent être traitées sur l'infrastructure d'Apple dans l'Union européenne et/ou aux États-Unis. Apple fournit des Clauses Contractuelles Types (CCT) et d'autres garanties approuvées par la Commission européenne pour ces transferts.</p>
+      <p>Les données sur l'appareil ne quittent pas l'appareil. Les requêtes aux services Apple et les transactions d'achat peuvent être traitées sur l'infrastructure d'Apple dans l'Union européenne et/ou aux États-Unis. Apple fournit des Clauses Contractuelles Types (CCT) et d'autres garanties approuvées par la Commission européenne pour ces transferts. Si le champ météo du tampon est activé, la requête contenant la position approximative (~1 km) est traitée sur les serveurs d'Open-Meteo.</p>
 
       <h2 id="sec-11">11. Résidents de Californie (CCPA / CPRA)</h2>
       <p>Si vous êtes résident de Californie, vous bénéficiez de droits supplémentaires sous CCPA/CPRA :</p>
@@ -225,6 +226,20 @@
       <p style="margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--border); font-size: 13px; color: var(--text-tertiary);">
         La version anglaise fait foi. Les traductions dans d'autres langues sont fournies uniquement pour des raisons de commodité ; en cas de divergence, le texte anglais prévaut.
       </p>
+
+      <h2 id="sec-14">14. Version Android (Google Play)</h2>
+      <p>Les sections 1 à 13 décrivent la version iOS. La version Android de Google Play suit les mêmes règles, avec les différences ci-dessous. La version détaillée figure dans la <a href="/en/privacy#sec-14">politique en anglais</a>.</p>
+      <ul>
+        <li><strong>Sur votre appareil :</strong> les photos, les copies originales et les données de localisation, d'adresse, de projets et de présence restent sur votre appareil. Pas de compte, pas de sauvegarde cloud, pas de synchronisation.</li>
+        <li><strong>Localisation :</strong> obtenue uniquement lorsque l'écran de l'appareil photo est ouvert et que l'app est au premier plan. L'app ne dispose pas de l'autorisation de localisation en arrière-plan.</li>
+        <li><strong>Résolution d'adresse :</strong> via le service d'adresses du système Android (sur les appareils dotés des services Google Play, via Google). Seules la coordonnée et la langue de l'app sont transmises.</li>
+        <li><strong>Météo (Open-Meteo) :</strong> si le champ météo est activé (il l'est par défaut dans le modèle Classique), votre position approximative (coordonnée arrondie à ~1 km) est envoyée en HTTPS à Open-Meteo, sans identifiant d'appareil, identifiant publicitaire ni cookie. Désactivation dans Réglages → Tampon → Champs visibles ; aucune requête météo n'est alors envoyée.</li>
+        <li><strong>Carte :</strong> la mini-carte du tampon n'est pas encore active sur Android ; aucune requête n'est envoyée à un fournisseur de cartes tiers (y compris Google Maps). Si elle est activée plus tard, les tuiles de carte proviendront d'un serveur de tuiles exploité par MarkPix lui-même, et cette politique sera mise à jour au préalable.</li>
+        <li><strong>Achats :</strong> effectués via Google Play Billing. Nous ne voyons ni ne conservons vos données de paiement.</li>
+        <li><strong>Compteur d'utilisation anonyme :</strong> un compteur d'événements sans identifiant (p. ex. « écran d'abonnement affiché ») envoyé à notre propre point d'accès sur Cloudflare Workers. Seuls des totaux quotidiens sont conservés : aucun événement individuel, aucune adresse IP, aucun identifiant d'appareil ou publicitaire, aucune position. Désactivation dans Réglages → Données et confidentialité.</li>
+        <li><strong>Microphone :</strong> uniquement pour le son des vidéos ; le son est intégré au fichier vidéo et n'est envoyé à aucun serveur. Sans l'autorisation, les vidéos sont enregistrées sans son.</li>
+        <li><strong>Absent :</strong> publicité, identifiant publicitaire, Firebase Analytics/Crashlytics et autres SDK de suivi tiers.</li>
+      </ul>
     </div>
   </main>
 

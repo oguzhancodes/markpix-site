@@ -35,10 +35,10 @@
   <main class="legal">
     <div class="legal-container">
       <h1>Privacy Policy</h1>
-      <p class="meta">Last updated: 18 May 2026 · Version 2.0</p>
+      <p class="meta">Last updated: 22 November 2026 · Version 2.1</p>
 
       <div class="callout">
-        <strong>In short:</strong> MarkPix keeps your photos and location data on your device. We do not upload them to our servers. Location is only sent to Apple Maps for address resolution, and the response is processed only on your device. <em>The Android version (Google Play) resolves addresses through Android's system service and handles purchases through Google Play — platform-specific differences are in <a href="#sec-14">section 14</a>.</em>
+        <strong>In short:</strong> MarkPix keeps your photos and location data on your device. We do not upload them to our servers. Location is sent to Apple Maps for address resolution. If the weather field on the stamp is on (it is on by default in the Classic template and can be turned off), your approximate location (a coordinate rounded to ~1 km) is sent to Open-Meteo for the weather. Responses are processed only on your device. <em>The Android version (Google Play) resolves addresses through Android's system service, gets weather from Open-Meteo under the same rules, and handles purchases through Google Play — platform-specific differences are in <a href="#sec-14">section 14</a>.</em>
       </div>
 
       <nav class="toc" aria-label="Table of contents">
@@ -154,8 +154,8 @@
       <h3>5.3 Apple Inc. — Push Notifications</h3>
       <p>The app currently sends no push notifications. If this changes, this policy will be updated.</p>
 
-      <h3>5.4 Weather Service</h3>
-      <p>When the weather stamp feature is enabled, your coordinates are sent to a weather service provider as an anonymous query. No personal identifier is attached.</p>
+      <h3>5.4 Weather — Open-Meteo</h3>
+      <p>When the weather field on the stamp is on (it is on by default in the Classic template), your <strong>approximate location</strong> (a coordinate rounded to ~1 km) is sent to the Open-Meteo (open-meteo.com) weather service to retrieve temperature and conditions. Your exact coordinate is not sent, and no name, email, device identifier or other identifier is attached. You can turn the weather field off in Settings → Stamp; while it is off, your location is not sent to any weather service. Open-Meteo terms: <a href="https://open-meteo.com/en/terms" target="_blank" rel="noopener">open-meteo.com/en/terms</a></p>
 
       <h3>5.5 Google Firebase (Analytics + Crashlytics)</h3>
       <p>To measure app quality and diagnose errors, we use Firebase services provided by <strong>Google LLC</strong>:</p>
@@ -230,7 +230,7 @@
       <p>For data deletion requests or any child-privacy concerns, contact us at <a href="mailto:support@getmarkpix.com">support@getmarkpix.com</a>.</p>
 
       <h2 id="sec-10">10. International Data Transfers</h2>
-      <p>On-device data is not sent outside your device. Queries to Apple services and purchase transactions may be processed on Apple's infrastructure in the European Union and/or the United States. Apple provides Standard Contractual Clauses (SCC) and other safeguards approved by the European Commission for such transfers.</p>
+      <p>On-device data is not sent outside your device. Queries to Apple services and purchase transactions may be processed on Apple's infrastructure in the European Union and/or the United States. Apple provides Standard Contractual Clauses (SCC) and other safeguards approved by the European Commission for such transfers. If the weather field on the stamp is on, the approximate-location query (~1 km) is processed on Open-Meteo's servers.</p>
 
       <h2 id="sec-11">11. California Residents (CCPA / CPRA)</h2>
       <p>If you are a California resident, you have additional rights under CCPA/CPRA:</p>
@@ -259,7 +259,7 @@
         This English version is the authoritative reference. Translations into other languages are provided for convenience; in case of discrepancies, this English text prevails.
       </p>
       <h2 id="sec-14">14. Android Version (Google Play)</h2>
-        <p>In short (Android): The Android version of MarkPix also keeps your photos, location and address data on your device only; no photo, location or address is uploaded to our servers. Address resolution is performed by Android&#x27;s system address service, not Apple Maps. Purchases go through Google Play, not Apple. The Android version contains no Firebase Analytics and no Firebase Crashlytics.</p>
+        <p>In short (Android): The Android version of MarkPix also keeps your photos, location and address data on your device only; no photo, location or address is uploaded to our servers. Address resolution is performed by Android&#x27;s system address service, not Apple Maps. If the weather field on the stamp is on (it is on by default in the Classic template and can be turned off), your approximate location (~1 km) is sent to Open-Meteo for the weather. Purchases go through Google Play, not Apple. The Android version contains no Firebase Analytics and no Firebase Crashlytics.</p>
         <h3>A. Scope of this section</h3>
         <p>References to &quot;Apple&quot;, &quot;iOS&quot;, &quot;App Store&quot;, &quot;StoreKit&quot;, &quot;MapKit&quot;, &quot;App Tracking Transparency (ATT)&quot; and &quot;Firebase&quot; in the preceding sections of this policy apply to the iOS version of the app only. For the Android version installed from Google Play, the equivalents are described below. The sections on the data controller, your rights, retention, children&#x27;s privacy, CCPA and contact apply to both platforms.</p>
         <p>App: MarkPix (Android) · Package name: com.markpix.app · Minimum version: Android 9 (API 28)</p>
@@ -284,7 +284,8 @@
           <li>Address resolution (reverse geocoding): The coordinate is passed to Android&#x27;s system address service (android.location.Geocoder). That service forwards the request to your device&#x27;s system provider; on devices with Google Play services the request reaches Google&#x27;s geocoding infrastructure and Google&#x27;s privacy policy applies to that processing (policies.google.com/privacy). The request contains only the coordinate and the app language; no photo, name, email, device identifier or any other identifier is attached. The response is processed on your device only.</li>
           <li>No unnecessary requests are made: Results are cached temporarily on the device, and a new request is made only after at least 15 seconds have passed and you have moved more than 50 metres.</li>
           <li>If your device has no system address service (some devices without Google services), no address is resolved and the stamp shows coordinates instead.</li>
-          <li>Weather: The Android version contains no weather service; no request is sent to any weather provider.</li>
+          <li>Weather (Open-Meteo): If the weather field on the stamp is on — it is on by default in the Classic template — your approximate location (a coordinate rounded to two decimals, i.e. ~1 km) is sent over HTTPS to the Open-Meteo (open-meteo.com) weather service to retrieve temperature and conditions. No exact coordinate, device identifier, advertising identifier, cookie or other identifier is sent. The request is made only while the camera screen is open; the result for the same area is kept on your device for 10 minutes. You can turn the weather field off in Settings → Stamp → Visible fields; while it is off, no request is sent to any weather service. Open-Meteo terms: <a href="https://open-meteo.com/en/terms" target="_blank" rel="noopener">open-meteo.com/en/terms</a></li>
+          <li>Maps: The mini map on the stamp is currently not active in the Android version; no map request is sent to any third-party map provider (including Google Maps). If this feature is enabled in the future, map tiles will be served from a tile server operated by MarkPix itself, and this section will be updated beforehand.</li>
         </ul>
         <h3>D. Data processed via Google Play</h3>
         <p>The following is handled directly by Google LLC&#x27;s systems; the app is not a party to these processes.</p>
@@ -294,7 +295,7 @@
           <li>Google Play Console statistics: Installation, crash/ANR and general usage statistics are collected by the Android system and the Play Store and provided to us as aggregated, anonymous reports. This collection is subject to the Google account and diagnostics settings on your device.</li>
         </ul>
         <h3>E. Anonymous usage counter (MarkPix Funnel)</h3>
-        <p>The Android version uses a very narrow, identifier-free event counter to measure where the product actually helps.</p>
+        <p>The Android version uses a very narrow, identifier-free event counter that only produces aggregate counts (daily totals) to measure where the product actually helps.</p>
         <ul>
           <li>Where it goes: To our own endpoint running on Cloudflare Workers (markpix-funnel...workers.dev).</li>
           <li>What is sent: The event name (e.g. subscription screen shown, purchase completed, daily free limit reached, first photo taken on the device, a feature used for the first time), the app version, the device&#x27;s two-letter country/region code, and short labels such as the event source and plan name. Values such as duration are sent as coarse buckets, never as precise measurements.</li>
@@ -308,7 +309,7 @@
         <ul>
           <li>Camera (CAMERA): To take photos — the app&#x27;s core function.</li>
           <li>Location (ACCESS_FINE_LOCATION / ACCESS_COARSE_LOCATION): To add GPS data to the stamp, while you are using the app only. If you deny it, the app still works and the location line of the stamp stays empty.</li>
-          <li>Internet and network state (INTERNET, ACCESS_NETWORK_STATE): Google Play billing and, if enabled, the anonymous usage counter.</li>
+          <li>Internet and network state (INTERNET, ACCESS_NETWORK_STATE): Google Play billing, the Open-Meteo weather request (if the weather field is on) and, if enabled, the anonymous usage counter.</li>
           <li>Billing (com.android.vending.BILLING): The Google Play purchase flow.</li>
           <li>Microphone (RECORD_AUDIO): Only to record audio while recording video, and only requested when you switch to video mode. Audio is embedded directly in the video file; it is not sent to any server and no separate audio file is created. If you decline, video recording still works — it is simply recorded without sound.</li>
           <li>Write storage (WRITE_EXTERNAL_STORAGE): Only on Android 9 (API 28) devices, to save the photo to the gallery. It is not requested on Android 10 and above.</li>
@@ -324,13 +325,13 @@
         </ul>
         <h3>H. Legal bases for processing (Android)</h3>
         <ul>
-          <li>Contract (GDPR Art. 6(1)(b); KVKK Art. 5/2-c): Stamping GPS data onto your photos, the gallery, PDF reports and exports — the functions you requested.</li>
+          <li>Contract (GDPR Art. 6(1)(b); KVKK Art. 5/2-c): Stamping GPS data and (if enabled) weather onto your photos, the gallery, PDF reports and exports — the functions you requested.</li>
           <li>Consent (GDPR Art. 6(1)(a); KVKK Art. 5/1): Camera and location permissions. You may revoke them at any time via Android Settings → Apps → MarkPix → Permissions.</li>
           <li>Legitimate interests (GDPR Art. 6(1)(f); KVKK Art. 5/2-f): The anonymous usage counter and the aggregated statistics from Google Play Console, for improving the app&#x27;s quality and stability. You can disable the usage counter in Settings.</li>
           <li>Legal obligation (GDPR Art. 6(1)(c)): Compliance with tax and consumer-protection law.</li>
         </ul>
         <h3>I. International data transfers (Android)</h3>
-        <p>Your photos, location and address data are not transferred abroad; they never leave your device. Beyond that: address resolution requests are processed by your device&#x27;s system provider (Google on devices with Google Play services), purchases by Google Play, and the identifier-free counter records on Cloudflare infrastructure. This processing may take place on servers in various countries, including the European Union and the United States. Google and Cloudflare provide Standard Contractual Clauses (SCC) and equivalent safeguards for such transfers.</p>
+        <p>Your photos and your location and address records are not transferred to MarkPix servers or abroad; they stay on your device. Beyond that: address resolution requests are processed by your device&#x27;s system provider (Google on devices with Google Play services), approximate-location weather requests (~1 km, if the weather field is on) by Open-Meteo, purchases by Google Play, and the identifier-free counter records on Cloudflare infrastructure. This processing may take place on servers in various countries, including the European Union and the United States. Google and Cloudflare provide Standard Contractual Clauses (SCC) and equivalent safeguards for such transfers.</p>
         <h3>J. Exercising your rights (Android)</h3>
         <ul>
           <li>Settings → Data &amp; Privacy → &quot;Delete all photos&quot;: Deletes the stamped photos on your device, the original copies, thumbnails, local database records (photos, projects, attendance) and the personal fields you entered (name, company, note, manual location, field of work). Your subscription entitlement is preserved, because it is verified by Google Play and deleting it would strip a right you legitimately hold.</li>
@@ -339,7 +340,7 @@
           <li>For any other request: support@getmarkpix.com (KVKK: 30 days, GDPR/LGPD: 30 days, CCPA: 45 days).</li>
         </ul>
         <p>K. Not present in the Android version</p>
-        <p>Advertising and advertising identifiers · Firebase Analytics / Crashlytics · third-party tracking or measurement SDKs · account creation and sign-in · cloud backup or cross-device sync · push notifications · reading photos from your gallery · background location tracking.</p>
+        <p>Advertising and advertising identifiers · Firebase Analytics / Crashlytics · third-party tracking or measurement SDKs · account creation and sign-in · cloud backup or cross-device sync · push notifications · reading photos from your gallery · background location tracking · third-party map providers.</p>
     </div>
   </main>
 

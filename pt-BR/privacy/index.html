@@ -36,10 +36,10 @@
   <main class="legal">
     <div class="legal-container">
       <h1>Política de Privacidade</h1>
-      <p class="meta">Última atualização: 18 de maio de 2026 · Versão 2.0</p>
+      <p class="meta">Última atualização: 22 de novembro de 2026 · Versão 2.1</p>
 
       <div class="callout">
-        <strong>Em resumo:</strong> O MarkPix mantém suas fotos e dados de localização no seu dispositivo. Não os enviamos para nossos servidores. A localização é enviada apenas para o Apple Maps para resolução de endereço, e a resposta é processada somente no seu dispositivo.
+        <strong>Em resumo:</strong> O MarkPix mantém suas fotos e dados de localização no seu dispositivo. Não os enviamos para nossos servidores. A localização é enviada ao Apple Maps para identificar o endereço. Se o campo de clima do carimbo estiver ativado (ele vem ativado por padrão no modelo Clássico e pode ser desligado), sua localização aproximada (coordenada arredondada para ~1 km) é enviada à Open-Meteo para obter o clima. As respostas são processadas somente no seu dispositivo. <em>A versão Android (Google Play) está descrita na <a href="#sec-14">seção 14</a>.</em>
       </div>
 
       <nav class="toc" aria-label="Sumário">
@@ -58,6 +58,7 @@
           <li><a href="#sec-11">Residentes da Califórnia (CCPA)</a></li>
           <li><a href="#sec-12">Alterações na política</a></li>
           <li><a href="#sec-13">Contato</a></li>
+          <li><a href="#sec-14">Versão Android (Google Play)</a></li>
         </ol>
       </nav>
 
@@ -130,8 +131,8 @@
       <h3>5.3 Apple Inc. — Notificações push</h3>
       <p>O app atualmente não envia notificações push. Se isso mudar, esta política será atualizada.</p>
 
-      <h3>5.4 Serviço meteorológico</h3>
-      <p>Quando o recurso de carimbo de clima está ativado, suas coordenadas são enviadas a um provedor de dados meteorológicos como consulta anônima. Nenhum identificador pessoal é anexado.</p>
+      <h3>5.4 Clima — Open-Meteo</h3>
+      <p>Se o campo de clima do carimbo estiver ativado (ele vem ativado por padrão no modelo Clássico), sua <strong>localização aproximada</strong> (coordenada arredondada para ~1 km) é enviada ao serviço meteorológico Open-Meteo (open-meteo.com) para obter a temperatura e as condições do tempo. Sua coordenada exata não é enviada, e nenhum nome, e-mail, identificador do dispositivo ou outro identificador é anexado. Você pode desligar o campo de clima em Ajustes → Carimbo; enquanto estiver desligado, sua localização não é enviada a nenhum serviço meteorológico. Termos da Open-Meteo: <a href="https://open-meteo.com/en/terms" target="_blank" rel="noopener">open-meteo.com/en/terms</a></p>
 
       <h2 id="sec-6">6. Retenção de dados</h2>
       <ul>
@@ -198,7 +199,7 @@
       <p>Para solicitações de exclusão de dados ou preocupações sobre privacidade infantil, contate <a href="mailto:support@getmarkpix.com">support@getmarkpix.com</a>.</p>
 
       <h2 id="sec-10">10. Transferências internacionais de dados</h2>
-      <p>Os dados do dispositivo não saem do dispositivo. Consultas aos serviços Apple e transações de compra podem ser processadas na infraestrutura da Apple na União Europeia e/ou nos Estados Unidos. A Apple fornece Cláusulas Contratuais Padrão (SCC) e outras garantias aprovadas pela Comissão Europeia para tais transferências. No Brasil, a transferência internacional segue os requisitos do Artigo 33 da LGPD.</p>
+      <p>Os dados do dispositivo não saem do dispositivo. Consultas aos serviços Apple e transações de compra podem ser processadas na infraestrutura da Apple na União Europeia e/ou nos Estados Unidos. A Apple fornece Cláusulas Contratuais Padrão (SCC) e outras garantias aprovadas pela Comissão Europeia para tais transferências. No Brasil, a transferência internacional segue os requisitos do Artigo 33 da LGPD. Se o campo de clima do carimbo estiver ativado, a consulta com a localização aproximada (~1 km) é processada nos servidores da Open-Meteo.</p>
 
       <h2 id="sec-11">11. Residentes da Califórnia (CCPA / CPRA)</h2>
       <p>Se você for residente da Califórnia, tem direitos adicionais sob CCPA/CPRA:</p>
@@ -225,6 +226,20 @@
       <p style="margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--border); font-size: 13px; color: var(--text-tertiary);">
         O texto em inglês é a versão autorizada. As traduções para outros idiomas são fornecidas apenas para conveniência; em caso de divergência, prevalece o texto em inglês.
       </p>
+
+      <h2 id="sec-14">14. Versão Android (Google Play)</h2>
+      <p>As seções 1–13 descrevem a versão iOS. A versão Android do Google Play segue as mesmas regras, com as diferenças abaixo. A versão detalhada está na <a href="/en/privacy#sec-14">política em inglês</a>.</p>
+      <ul>
+        <li><strong>No seu dispositivo:</strong> fotos, cópias originais e dados de localização, endereço, projetos e ponto ficam no seu dispositivo. Não há conta, backup em nuvem nem sincronização.</li>
+        <li><strong>Localização:</strong> obtida somente enquanto a tela da câmera está aberta e o app em primeiro plano. O app não tem permissão de localização em segundo plano.</li>
+        <li><strong>Resolução de endereço:</strong> pelo serviço de endereços do sistema Android (em dispositivos com Google Play Services, via Google). Só são enviados a coordenada e o idioma do app.</li>
+        <li><strong>Clima (Open-Meteo):</strong> se o campo de clima estiver ativado (ele vem ativado por padrão no modelo Clássico), sua localização aproximada (coordenada arredondada para ~1 km) é enviada por HTTPS à Open-Meteo, sem identificador do dispositivo, ID de publicidade ou cookie. Desligue em Ajustes → Carimbo → Campos visíveis; nesse caso nenhuma consulta de clima é enviada.</li>
+        <li><strong>Mapa:</strong> o minimapa do carimbo ainda não está ativo no Android; nenhuma solicitação é enviada a provedores de mapas de terceiros (nem ao Google Maps). Se for ativado no futuro, os blocos do mapa virão de um servidor próprio operado pela MarkPix, e esta política será atualizada antes.</li>
+        <li><strong>Compras:</strong> feitas pelo Google Play Billing. Não vemos nem guardamos seus dados de pagamento.</li>
+        <li><strong>Contador de uso anônimo:</strong> um contador de eventos sem identificadores (ex.: “tela de assinatura exibida”) enviado ao nosso próprio endpoint no Cloudflare Workers. Só são guardados totais diários — nenhum evento individual, endereço IP, ID de dispositivo ou de publicidade, nem localização. Desligue em Ajustes → Dados e Privacidade.</li>
+        <li><strong>Microfone:</strong> somente para o som dos vídeos; o áudio é embutido no arquivo de vídeo e não é enviado a nenhum servidor. Sem a permissão, os vídeos são gravados sem som.</li>
+        <li><strong>Não incluído:</strong> anúncios, ID de publicidade, Firebase Analytics/Crashlytics ou outros SDKs de rastreamento de terceiros.</li>
+      </ul>
     </div>
   </main>
 
