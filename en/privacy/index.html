@@ -38,7 +38,7 @@
       <p class="meta">Last updated: 22 November 2026 · Version 2.1</p>
 
       <div class="callout">
-        <strong>In short:</strong> MarkPix keeps your photos and location data on your device. We do not upload them to our servers. Location is sent to Apple Maps for address resolution. If the weather field on the stamp is on (it is on by default in the Classic template and can be turned off), your approximate location (a coordinate rounded to ~1 km) is sent to Open-Meteo for the weather. Responses are processed only on your device. <em>The Android version (Google Play) resolves addresses through Android's system service, gets weather from Open-Meteo under the same rules, and handles purchases through Google Play — platform-specific differences are in <a href="#sec-14">section 14</a>.</em>
+        <strong>In short:</strong> MarkPix keeps your photos and location data on your device. We do not upload them to our servers. Location is sent to Apple Maps for address resolution. The weather field is off by default; only if you turn it on in the stamp is your approximate location (a coordinate rounded to ~1 km) sent to Open-Meteo for the weather. Responses are processed only on your device. <em>The Android version (Google Play) resolves addresses through Android's system service, gets weather from Open-Meteo (on Android the weather field is on by default in the Classic template and can be turned off), and handles purchases through Google Play — platform-specific differences are in <a href="#sec-14">section 14</a>.</em>
       </div>
 
       <nav class="toc" aria-label="Table of contents">
@@ -155,7 +155,7 @@
       <p>The app currently sends no push notifications. If this changes, this policy will be updated.</p>
 
       <h3>5.4 Weather — Open-Meteo</h3>
-      <p>When the weather field on the stamp is on (it is on by default in the Classic template), your <strong>approximate location</strong> (a coordinate rounded to ~1 km) is sent to the Open-Meteo (open-meteo.com) weather service to retrieve temperature and conditions. Your exact coordinate is not sent, and no name, email, device identifier or other identifier is attached. You can turn the weather field off in Settings → Stamp; while it is off, your location is not sent to any weather service. Open-Meteo terms: <a href="https://open-meteo.com/en/terms" target="_blank" rel="noopener">open-meteo.com/en/terms</a></p>
+      <p>The weather field is off by default. Only when you turn it on in the stamp is your <strong>approximate location</strong> (a coordinate rounded to ~1 km) sent to the Open-Meteo (open-meteo.com) weather service to retrieve temperature and conditions. Your exact coordinate is not sent, and no name, email, device identifier or other identifier is attached. You can turn the weather field on or off in Settings → Stamp; while it is off, your location is not sent to any weather service. Open-Meteo terms: <a href="https://open-meteo.com/en/terms" target="_blank" rel="noopener">open-meteo.com/en/terms</a></p>
 
       <h3>5.5 Google Firebase (Analytics + Crashlytics)</h3>
       <p>To measure app quality and diagnose errors, we use Firebase services provided by <strong>Google LLC</strong>:</p>
@@ -230,7 +230,7 @@
       <p>For data deletion requests or any child-privacy concerns, contact us at <a href="mailto:support@getmarkpix.com">support@getmarkpix.com</a>.</p>
 
       <h2 id="sec-10">10. International Data Transfers</h2>
-      <p>On-device data is not sent outside your device. Queries to Apple services and purchase transactions may be processed on Apple's infrastructure in the European Union and/or the United States. Apple provides Standard Contractual Clauses (SCC) and other safeguards approved by the European Commission for such transfers. If the weather field on the stamp is on, the approximate-location query (~1 km) is processed on Open-Meteo's servers.</p>
+      <p>On-device data is not sent outside your device. Queries to Apple services and purchase transactions may be processed on Apple's infrastructure in the European Union and/or the United States. Apple provides Standard Contractual Clauses (SCC) and other safeguards approved by the European Commission for such transfers. Only if you turn on the weather field on the stamp (it is off by default) is the approximate-location query (~1 km) processed on Open-Meteo's servers.</p>
 
       <h2 id="sec-11">11. California Residents (CCPA / CPRA)</h2>
       <p>If you are a California resident, you have additional rights under CCPA/CPRA:</p>

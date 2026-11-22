@@ -38,7 +38,7 @@
       <p class="meta">Son güncelleme: 22 Kasım 2026 · Versiyon 2.1</p>
 
       <div class="callout">
-        <strong>Kısa özet:</strong> MarkPix, çektiğin fotoğrafları ve konum bilgilerini cihazında tutar. Sunucumuza fotoğraf yüklenmez. Konum, adres tespiti için Apple Haritalar'a sorulur. Damgada hava durumu alanı açıksa (Klasik şablonda varsayılan olarak açıktır, kapatılabilir) yaklaşık konumun (~1 km'ye yuvarlanmış koordinat) hava durumu için Open-Meteo'ya gönderilir. Gelen cevaplar yalnızca cihazında işlenir. <em>Android sürümü (Google Play) adres çözümlemeyi Android'in sistem servisiyle yapar, hava durumunu aynı kurallarla Open-Meteo'dan alır ve satın alma Google Play üzerinden yürür — platforma özel farklar <a href="#sec-14">14. bölümde</a>.</em>
+        <strong>Kısa özet:</strong> MarkPix, çektiğin fotoğrafları ve konum bilgilerini cihazında tutar. Sunucumuza fotoğraf yüklenmez. Konum, adres tespiti için Apple Haritalar'a sorulur. Hava durumu alanı varsayılan olarak kapalıdır; yalnızca damgada bu alanı açarsan yaklaşık konumun (~1 km'ye yuvarlanmış koordinat) hava durumu için Open-Meteo'ya gönderilir. Gelen cevaplar yalnızca cihazında işlenir. <em>Android sürümü (Google Play) adres çözümlemeyi Android'in sistem servisiyle yapar, hava durumunu Open-Meteo'dan alır (Android'de hava durumu alanı Klasik şablonda varsayılan olarak açıktır, kapatılabilir) ve satın alma Google Play üzerinden yürür — platforma özel farklar <a href="#sec-14">14. bölümde</a>.</em>
       </div>
 
       <nav class="toc" aria-label="İçindekiler">
@@ -155,7 +155,7 @@
       <p>Uygulama şu an için push bildirimi göndermez. Gelecekte eklenirse bu politika güncellenir.</p>
 
       <h3>5.4 Hava Durumu — Open-Meteo</h3>
-      <p>Damgada hava durumu alanı açıksa (Klasik şablonda varsayılan olarak açıktır), sıcaklık ve hava koşulunu almak için <strong>yaklaşık konumun</strong> (~1 km'ye yuvarlanmış koordinat) Open-Meteo (open-meteo.com) hava servisine gönderilir. Tam koordinatın gönderilmez; ad, e-posta, cihaz kimliği veya başka bir tanımlayıcı da eklenmez. Hava durumu alanını Ayarlar → Damga bölümünden kapatabilirsin; kapalıyken konumun hiçbir hava servisine gönderilmez. Open-Meteo şartları: <a href="https://open-meteo.com/en/terms" target="_blank" rel="noopener">open-meteo.com/en/terms</a></p>
+      <p>Hava durumu alanı varsayılan olarak kapalıdır. Yalnızca damgada hava durumu alanını açarsan, sıcaklık ve hava koşulunu almak için <strong>yaklaşık konumun</strong> (~1 km'ye yuvarlanmış koordinat) Open-Meteo (open-meteo.com) hava servisine gönderilir. Tam koordinatın gönderilmez; ad, e-posta, cihaz kimliği veya başka bir tanımlayıcı da eklenmez. Hava durumu alanını Ayarlar → Damga bölümünden açıp kapatabilirsin; kapalıyken konumun hiçbir hava servisine gönderilmez. Open-Meteo şartları: <a href="https://open-meteo.com/en/terms" target="_blank" rel="noopener">open-meteo.com/en/terms</a></p>
 
       <h3>5.5 Google Firebase (Analytics + Crashlytics)</h3>
       <p>Uygulama kalitesini ölçmek ve hataları teşhis etmek için <strong>Google LLC</strong>'nin Firebase servislerini kullanırız:</p>
@@ -230,7 +230,7 @@
       <p>Veri silme talebi veya çocuk gizliliği endişeleri için <a href="mailto:support@getmarkpix.com">support@getmarkpix.com</a> adresinden bize ulaşabilirsiniz.</p>
 
       <h2 id="sec-10">10. Yurtdışına Veri Aktarımı</h2>
-      <p>Cihazında işlenen veriler yurtdışına gönderilmez. Apple servislerine yapılan sorgu ve satın alma işlemleri, Apple altyapısı kapsamında Avrupa Birliği ve/veya Amerika Birleşik Devletleri sunucularında işlenebilir. Apple, bu aktarımlar için Standart Sözleşme Hükümleri (SCC) ve Avrupa Komisyonu tarafından onaylanmış diğer koruma mekanizmaları sunar. Damgada hava durumu alanı açıksa, yaklaşık konum sorgusu (~1 km) Open-Meteo'nun sunucularında işlenir.</p>
+      <p>Cihazında işlenen veriler yurtdışına gönderilmez. Apple servislerine yapılan sorgu ve satın alma işlemleri, Apple altyapısı kapsamında Avrupa Birliği ve/veya Amerika Birleşik Devletleri sunucularında işlenebilir. Apple, bu aktarımlar için Standart Sözleşme Hükümleri (SCC) ve Avrupa Komisyonu tarafından onaylanmış diğer koruma mekanizmaları sunar. Yalnızca damgada hava durumu alanını açarsan (varsayılan olarak kapalıdır), yaklaşık konum sorgusu (~1 km) Open-Meteo'nun sunucularında işlenir.</p>
 
       <h2 id="sec-11">11. California Sakinleri (CCPA / CPRA)</h2>
       <p>California eyalet sakini isen, CCPA/CPRA kapsamında ek haklara sahipsin:</p>
