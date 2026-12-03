@@ -35,7 +35,7 @@
   <main class="legal">
     <div class="legal-container">
       <h1>Gizlilik Politikası</h1>
-      <p class="meta">Son güncelleme: 22 Kasım 2026 · Versiyon 2.1</p>
+      <p class="meta">Son güncelleme: 4 Aralık 2026 · Versiyon 2.1</p>
 
       <div class="callout">
         <strong>Kısa özet:</strong> MarkPix, çektiğin fotoğrafları ve konum bilgilerini cihazında tutar. Sunucumuza fotoğraf yüklenmez. Konum, adres tespiti için Apple Haritalar'a sorulur. Hava durumu alanı varsayılan olarak kapalıdır; yalnızca damgada bu alanı açarsan yaklaşık konumun (~1 km'ye yuvarlanmış koordinat) hava durumu için Open-Meteo'ya gönderilir. Gelen cevaplar yalnızca cihazında işlenir. <em>Android sürümü (Google Play) adres çözümlemeyi Android'in sistem servisiyle yapar, hava durumunu Open-Meteo'dan alır (Android'de hava durumu alanı Klasik şablonda varsayılan olarak açıktır, kapatılabilir) ve satın alma Google Play üzerinden yürür — platforma özel farklar <a href="#sec-14">14. bölümde</a>.</em>
@@ -65,7 +65,7 @@
       <p>KVKK, GDPR, CCPA ve LGPD kapsamında "veri sorumlusu" (data controller):</p>
       <ul>
         <li><strong>Ad-Soyad:</strong> Oğuzhan TANRIVERDİ</li>
-        <li><strong>Uygulama:</strong> MarkPix (iOS)</li>
+        <li><strong>Uygulama:</strong> MarkPix (iOS ve Android)</li>
         <li><strong>Web:</strong> <a href="https://getmarkpix.com">getmarkpix.com</a></li>
         <li><strong>E-posta:</strong> <a href="mailto:support@getmarkpix.com">support@getmarkpix.com</a></li>
         <li><strong>Yetki yeri:</strong> İstanbul, Türkiye</li>
@@ -259,7 +259,7 @@
         Yetkili metin İngilizce versiyondur. Diğer dillere yapılan çeviriler kolaylık amaçlı sağlanır; uyuşmazlık halinde İngilizce metin geçerlidir.
       </p>
       <h2 id="sec-14">14. Android Sürümü (Google Play)</h2>
-        <p>Kısa özet (Android): MarkPix&#x27;in Android sürümü de fotoğraflarını, konum ve adres bilgilerini yalnızca cihazında tutar; sunucumuza fotoğraf, konum veya adres yüklenmez. Adres çözümleme Apple Haritalar ile değil, Android&#x27;in sistem adres servisiyle yapılır. Damgada hava durumu alanı açıksa (Klasik şablonda varsayılan olarak açıktır, kapatılabilir) yaklaşık konum (~1 km) hava durumu için Open-Meteo&#x27;ya gönderilir. Satın alma Apple değil Google Play üzerinden yürür. Android sürümünde Firebase Analytics ve Firebase Crashlytics bulunmaz.</p>
+        <p>Kısa özet (Android): MarkPix&#x27;in Android sürümü de fotoğraflarını, konum ve adres bilgilerini yalnızca cihazında tutar; sunucumuza fotoğraf, konum veya adres yüklenmez. Adres çözümleme Apple Haritalar ile değil, Android&#x27;in sistem adres servisiyle yapılır. Damgada hava durumu alanı açıksa (Klasik şablonda varsayılan olarak açıktır, kapatılabilir) yaklaşık konum (~5 km&#x27;lik ızgara) hava durumu için Open-Meteo&#x27;ya gönderilir. Satın alma Apple değil Google Play üzerinden yürür. Android sürümünde Firebase Analytics ve Firebase Crashlytics bulunmaz.</p>
         <h3>A. Bu bölümün kapsamı</h3>
         <p>Bu politikanın önceki bölümlerinde geçen &quot;Apple&quot;, &quot;iOS&quot;, &quot;App Store&quot;, &quot;StoreKit&quot;, &quot;MapKit&quot;, &quot;App Tracking Transparency (ATT)&quot; ve &quot;Firebase&quot; ifadeleri yalnızca uygulamanın iOS sürümü için geçerlidir. Google Play&#x27;den kurduğun Android sürümünde bu servislerin karşılıkları aşağıda anlatılmıştır. Veri sorumlusu, kullanıcı hakları, saklama süreleri, çocukların gizliliği, CCPA ve iletişim bölümleri her iki platform için ortaktır.</p>
         <p>Uygulama: MarkPix (Android) · Paket adı: com.markpix.app · En düşük sürüm: Android 9 (API 28)</p>
@@ -284,7 +284,7 @@
           <li>Adres çözümleme (ters geocoding): Koordinat, Android&#x27;in sistem adres servisine (android.location.Geocoder) verilir. Bu servis sorguyu cihazın sistem sağlayıcısına iletir; Google Play Hizmetleri bulunan cihazlarda sorgu Google&#x27;ın adres çözümleme altyapısına gider ve bu işleme Google&#x27;ın gizlilik politikası uygulanır (policies.google.com/privacy). Sorgu yalnızca koordinatı ve uygulama dilini içerir; fotoğraf, ad, e-posta, cihaz kimliği veya başka bir tanımlayıcı eklenmez. Gelen cevap yalnızca cihazında işlenir.</li>
           <li>Gereksiz sorgu yapılmaz: Sonuçlar cihazda geçici olarak önbelleğe alınır; yeni sorgu ancak en az 15 saniye geçtiyse ve 50 metreden fazla hareket ettiysen yapılır.</li>
           <li>Cihazında sistem adres servisi yoksa (Google servisleri bulunmayan bazı cihazlar) adres çözülmez ve damgada koordinat gösterilir.</li>
-          <li>Hava durumu (Open-Meteo): Damgada hava durumu alanı açıksa — Klasik şablonda varsayılan olarak açıktır — sıcaklık ve hava koşulunu almak için yaklaşık konumun (2 ondalığa, yani ~1 km&#x27;ye yuvarlanmış koordinat) HTTPS ile Open-Meteo (open-meteo.com) hava servisine gönderilir. Tam koordinat, cihaz kimliği, reklam kimliği, çerez veya başka bir tanımlayıcı gönderilmez. Sorgu yalnızca kamera ekranı açıkken yapılır; aynı bölge için sonuç 10 dakika cihazda tutulur. Hava durumu alanını Ayarlar → Damga → Görünür alanlar&#x27;dan kapatabilirsin; kapalıyken hiçbir hava servisine sorgu gönderilmez. Open-Meteo şartları: <a href="https://open-meteo.com/en/terms" target="_blank" rel="noopener">open-meteo.com/en/terms</a></li>
+          <li>Hava durumu (Open-Meteo): Damgada hava durumu alanı açıksa — Klasik şablonda varsayılan olarak açıktır — sıcaklık ve hava koşulunu almak için yaklaşık konumun (dünya, kenarları yaklaşık 5 km olan sabit bir ızgaraya bölünür ve yalnızca bulunduğun hücrenin merkez koordinatı gönderilir; gerçek konumun bu hücrenin herhangi bir yerinde olabilir) HTTPS ile Open-Meteo (open-meteo.com) hava servisine gönderilir. Tam koordinat, cihaz kimliği, reklam kimliği, çerez veya başka bir tanımlayıcı gönderilmez. Sorgu yalnızca kamera ekranı açıkken yapılır; aynı bölge için sonuç 10 dakika cihazda tutulur. Hava durumu alanını Ayarlar → Damga → Görünür alanlar&#x27;dan kapatabilirsin; kapalıyken hiçbir hava servisine sorgu gönderilmez. Open-Meteo şartları: <a href="https://open-meteo.com/en/terms" target="_blank" rel="noopener">open-meteo.com/en/terms</a></li>
           <li>Harita: Android sürümünde damgadaki mini harita şu an etkin değildir; hiçbir üçüncü taraf harita sağlayıcısına (Google Haritalar dâhil) harita isteği gönderilmez. Bu özellik ileride açılırsa harita karoları MarkPix&#x27;in kendi işlettiği karo sunucusundan alınacak ve bu bölüm önceden güncellenecektir.</li>
         </ul>
         <h3>D. Google Play üzerinden işlenen veriler</h3>
@@ -331,7 +331,7 @@
           <li>Yasal yükümlülük (GDPR m.6/1-c): Vergi ve tüketici mevzuatına uyum.</li>
         </ul>
         <h3>I. Yurtdışına veri aktarımı (Android)</h3>
-        <p>Fotoğrafların ile konum ve adres kayıtların MarkPix sunucularına veya yurtdışına aktarılmaz; cihazında kalır. Bunun dışında: adres çözümleme sorguları cihazın sistem sağlayıcısı (Google Play Hizmetleri bulunan cihazlarda Google) tarafından, hava durumu alanı açıksa yaklaşık konum sorguları (~1 km) Open-Meteo tarafından, satın alma işlemleri Google Play tarafından, kimliksiz sayaç kayıtları ise Cloudflare altyapısında işlenir. Bu işlemeler Avrupa Birliği ve Amerika Birleşik Devletleri dâhil farklı ülkelerdeki sunucularda gerçekleşebilir. Google ve Cloudflare, bu aktarımlar için Standart Sözleşme Hükümleri (SCC) ve eşdeğer koruma mekanizmaları sunar.</p>
+        <p>Fotoğrafların ile konum ve adres kayıtların MarkPix sunucularına veya yurtdışına aktarılmaz; cihazında kalır. Bunun dışında: adres çözümleme sorguları cihazın sistem sağlayıcısı (Google Play Hizmetleri bulunan cihazlarda Google) tarafından, hava durumu alanı açıksa yaklaşık konum sorguları (~5 km&#x27;lik ızgara) Open-Meteo tarafından, satın alma işlemleri Google Play tarafından, kimliksiz sayaç kayıtları ise Cloudflare altyapısında işlenir. Bu işlemeler Avrupa Birliği ve Amerika Birleşik Devletleri dâhil farklı ülkelerdeki sunucularda gerçekleşebilir. Google ve Cloudflare, bu aktarımlar için Standart Sözleşme Hükümleri (SCC) ve eşdeğer koruma mekanizmaları sunar.</p>
         <h3>J. Haklarını kullanma (Android)</h3>
         <ul>
           <li>Ayarlar → Veri ve Gizlilik → &quot;Tüm fotoğrafları sil&quot;: Cihazdaki damgalı fotoğraflar, orijinal kopyalar, küçük resimler, yerel veritabanı kayıtları (fotoğraf, proje, mesai) ve kendi girdiğin kişisel alanlar (ad, şirket, not, manuel konum, sektör tercihi) silinir. Abonelik hakkın korunur; çünkü onu Google Play doğrular ve silmek meşru hakkını koparırdı.</li>
