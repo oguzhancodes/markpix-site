@@ -4,6 +4,12 @@
   "account_id": "256f0acd1e70e8c6f5906497ca94bf16",
   "main": "src/index.js",
   "compatibility_date": "2026-07-03",
+  // Play RTDN: Pub/Sub push gövdesindeki "subscription" bu değerle birebir eşleşmeli (gizli değil).
+  // Opsiyonel OIDC: PUSH_OIDC_EMAIL (push aboneliğinde seçilen servis hesabı) eklenirse JWT de doğrulanır.
+  // Secret'lar (wrangler secret put): HOOK_TOKEN, PLAY_HOOK_TOKEN, PLAY_SA_JSON — repoya GİRMEZ.
+  "vars": {
+    "PUBSUB_SUBSCRIPTION": "projects/gen-lang-client-0768712074/subscriptions/play-rtdn-push"
+  },
   "observability": {
     "enabled": true
   },

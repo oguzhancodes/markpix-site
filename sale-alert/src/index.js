@@ -1,4 +1,5 @@
-// MarkPix Satış Bildirimi — App Store Server Notifications V2 → e-posta.
+// MarkPix Satış Bildirimi — App Store Server Notifications V2 (+ Google Play RTDN) → e-posta.
+// Rotalar: POST /asn/<HOOK_TOKEN> (Apple) · POST /play/<PLAY_HOOK_TOKEN> (Play Pub/Sub push, bkz play.js)
 // Apple her satın alma/yenileme/iptal olayında bu worker'a imzalı JSON POST'lar;
 // worker payload'ı çözer ve Email Routing üzerinden Gmail'e özet mail atar.
 // Güvenlik: URL'deki gizli token (HOOK_TOKEN secret) + bundleId kontrolü.
@@ -6,6 +7,7 @@
 // token bilinmeden istek atılamaz, bilinse bile olabilecek en kötü şey sahte özet maili.
 
 import { EmailMessage } from "cloudflare:email";
+import { handlePlay } from "./play.js";
 
 const BUNDLE_ID = "com.markpix.app";
 const FROM = "satis@getmarkpix.com";
@@ -49,6 +51,23 @@ function headline(type, subtype) {
   }
 }
 
+async function sendMail(env, subjectRaw, bodyText) {
+  const bodyB64 = btoa(String.fromCharCode(...new TextEncoder().encode(bodyText)));
+  const raw = [
+    `From: MarkPix Satis <${FROM}>`,
+    `To: <${TO}>`,
+    `Subject: ${encodeSubject(subjectRaw)}`,
+    `Message-ID: <${crypto.randomUUID()}@getmarkpix.com>`,
+    `Date: ${new Date().toUTCString()}`,
+    "MIME-Version: 1.0",
+    "Content-Type: text/plain; charset=utf-8",
+    "Content-Transfer-Encoding: base64",
+    "",
+    bodyB64,
+  ].join("\r\n");
+  await env.EMAIL.send(new EmailMessage(FROM, TO, raw));
+}
+
 function fmtDate(ms) {
   if (!ms) return "-";
   return new Date(ms).toLocaleString("tr-TR", { timeZone: "Europe/Istanbul" });
@@ -57,7 +76,10 @@ function fmtDate(ms) {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
-    if (url.pathname !== `/asn/${env.HOOK_TOKEN}`) {
+    if (env.PLAY_HOOK_TOKEN && url.pathname === `/play/${env.PLAY_HOOK_TOKEN}`) {
+      return handlePlay(request, env, (subj, text) => sendMail(env, subj, text));
+    }
+    if (!env.HOOK_TOKEN || url.pathname !== `/asn/${env.HOOK_TOKEN}`) {
       return new Response("not found", { status: 404 });
     }
     if (request.method !== "POST") {
@@ -106,24 +128,8 @@ export default {
     ].filter((l) => l !== null);
 
     const subjectRaw = `${sandbox ? "[TEST] " : ""}${headline(type, subtype)}${txn?.storefront ? " · " + txn.storefront : ""}`;
-    const bodyText = lines.join("\n");
-    const bodyB64 = btoa(String.fromCharCode(...new TextEncoder().encode(bodyText)));
-
-    const raw = [
-      `From: MarkPix Satis <${FROM}>`,
-      `To: <${TO}>`,
-      `Subject: ${encodeSubject(subjectRaw)}`,
-      `Message-ID: <${crypto.randomUUID()}@getmarkpix.com>`,
-      `Date: ${new Date().toUTCString()}`,
-      "MIME-Version: 1.0",
-      "Content-Type: text/plain; charset=utf-8",
-      "Content-Transfer-Encoding: base64",
-      "",
-      bodyB64,
-    ].join("\r\n");
-
     try {
-      await env.EMAIL.send(new EmailMessage(FROM, TO, raw));
+      await sendMail(env, subjectRaw, lines.join("\n"));
     } catch (e) {
       console.log("email send failed:", e.message);
       return new Response("email failed", { status: 500 }); // Apple tekrar dener
