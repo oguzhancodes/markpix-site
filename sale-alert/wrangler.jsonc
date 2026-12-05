@@ -5,10 +5,15 @@
   "main": "src/index.js",
   "compatibility_date": "2026-07-03",
   // Play RTDN: Pub/Sub push gövdesindeki "subscription" bu değerle birebir eşleşmeli (gizli değil).
-  // Opsiyonel OIDC: PUSH_OIDC_EMAIL (push aboneliğinde seçilen servis hesabı) eklenirse JWT de doğrulanır.
+  // OIDC: push aboneliği oidcToken{serviceAccountEmail=PUSH_OIDC_EMAIL, audience=PUSH_OIDC_AUDIENCE}
+  // ile ayarlanınca PUSH_OIDC_REQUIRED "true" yapılıp yeniden deploy edilir (bkz tools/play/setup_rtdn.py --oidc).
+  // "false" = geçiş modu: token yoksa geçer, varsa geçerli olmak zorunda.
   // Secret'lar (wrangler secret put): HOOK_TOKEN, PLAY_HOOK_TOKEN, PLAY_SA_JSON — repoya GİRMEZ.
   "vars": {
-    "PUBSUB_SUBSCRIPTION": "projects/gen-lang-client-0768712074/subscriptions/play-rtdn-push"
+    "PUBSUB_SUBSCRIPTION": "projects/gen-lang-client-0768712074/subscriptions/play-rtdn-push",
+    "PUSH_OIDC_EMAIL": "markpix-play-api@gen-lang-client-0768712074.iam.gserviceaccount.com",
+    "PUSH_OIDC_AUDIENCE": "https://markpix-sale-alert.oguzhan-tanriverdi9.workers.dev/play",
+    "PUSH_OIDC_REQUIRED": "false"
   },
   "observability": {
     "enabled": true

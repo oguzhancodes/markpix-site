@@ -6,8 +6,10 @@
 // Güvenlik katmanları:
 //  1) URL'deki gizli token (PLAY_HOOK_TOKEN secret) — index.js yönlendirmede kontrol eder
 //  2) Pub/Sub gövdesindeki "subscription" adı PUBSUB_SUBSCRIPTION ile birebir eşleşmeli
-//  3) (opsiyonel) PUSH_OIDC_EMAIL tanımlıysa Authorization: Bearer <Google OIDC JWT>
-//     imzası + iss + aud + email doğrulanır
+//  3) Google OIDC: Authorization: Bearer <Google ID token> → imza (Google JWKS) + iss
+//     accounts.google.com + aud (PUSH_OIDC_AUDIENCE) + email (PUSH_OIDC_EMAIL, email_verified)
+//     PUSH_OIDC_REQUIRED="true" → token ZORUNLU. "false" (geçiş modu) → başlık yoksa geçer ama
+//     başlık VARSA geçerli olmak zorunda (sahte/bozuk token = 403).
 //  4) packageName com.markpix.app olmalı
 // Hata stratejisi: Pub/Sub 2xx dışı her yanıtta tekrar dener. Kalıcı hatalarda (bozuk
 // gövde, yanlış paket, beklenmeyen istisna) 200 döneriz; sadece e-posta gönderilemezse 500.
@@ -172,31 +174,45 @@ async function tryGet(env, path, notes) {
   }
 }
 
-// ---------- Pub/Sub OIDC doğrulama (opsiyonel) ----------
+// ---------- Pub/Sub OIDC doğrulama ----------
 
 let cachedCerts = null; // { keys, exp }
 
-async function verifyOidc(request, env, expectedAud) {
-  const auth = request.headers.get("authorization") || "";
-  const m = auth.match(/^Bearer\s+(.+)$/i);
-  if (!m) return "Authorization yok";
-  const [h, p, s] = m[1].split(".");
+async function googleKey(kid, forceRefresh) {
+  const now = Date.now();
+  if (forceRefresh || !cachedCerts || cachedCerts.exp < now) {
+    const r = await fetch("https://www.googleapis.com/oauth2/v3/certs", { signal: timeout() });
+    if (!r.ok) throw new Error(`certs ${r.status}`);
+    cachedCerts = { keys: (await r.json()).keys || [], exp: now + 3600_000 };
+  }
+  return cachedCerts.keys.find((k) => k.kid === kid) || null;
+}
+
+// null = geçerli; aksi halde sebep metni
+async function verifyOidc(token, env, expectedAud) {
+  if (!env.PUSH_OIDC_EMAIL) return "PUSH_OIDC_EMAIL tanımlı değil";
+  const [h, p, s] = token.split(".");
   if (!h || !p || !s) return "JWT biçimi bozuk";
   let header, claims;
   try { header = jsonFromB64(h); claims = jsonFromB64(p); } catch { return "JWT çözülemedi"; }
   if (header.alg !== "RS256") return "alg";
-  const now = Date.now();
-  if (!cachedCerts || cachedCerts.exp < now) {
-    const r = await fetch("https://www.googleapis.com/oauth2/v3/certs", { signal: timeout() });
-    cachedCerts = { keys: (await r.json()).keys || [], exp: now + 3600_000 };
+  let jwk;
+  try {
+    jwk = (await googleKey(header.kid, false)) || (await googleKey(header.kid, true)); // anahtar rotasyonu
+  } catch (e) {
+    return `certs alınamadı: ${e.message}`;
   }
-  const jwk = cachedCerts.keys.find((k) => k.kid === header.kid);
   if (!jwk) return "kid bulunamadı";
-  const key = await crypto.subtle.importKey("jwk", jwk, { name: "RSASSA-PKCS1-v1_5", hash: "SHA-256" }, false, ["verify"]);
-  const ok = await crypto.subtle.verify("RSASSA-PKCS1-v1_5", key, bytesFromB64(s), new TextEncoder().encode(`${h}.${p}`));
+  let ok = false;
+  try {
+    const key = await crypto.subtle.importKey("jwk", jwk, { name: "RSASSA-PKCS1-v1_5", hash: "SHA-256" }, false, ["verify"]);
+    ok = await crypto.subtle.verify("RSASSA-PKCS1-v1_5", key, bytesFromB64(s), new TextEncoder().encode(`${h}.${p}`));
+  } catch { ok = false; }
   if (!ok) return "imza geçersiz";
+  const now = Date.now() / 1000;
   if (!["accounts.google.com", "https://accounts.google.com"].includes(claims.iss)) return "iss";
-  if (claims.exp * 1000 < now) return "süresi dolmuş";
+  if (typeof claims.exp !== "number" || claims.exp + 60 < now) return "süresi dolmuş";
+  if (typeof claims.iat === "number" && claims.iat - 300 > now) return "iat gelecekte";
   if (claims.aud !== expectedAud) return "aud";
   if (claims.email !== env.PUSH_OIDC_EMAIL || claims.email_verified !== true) return "email";
   return null;
@@ -328,12 +344,17 @@ export async function handlePlay(request, env, sendMail) {
     console.log("rejected subscription:", body.subscription);
     return new Response("forbidden", { status: 403 });
   }
-  if (env.PUSH_OIDC_EMAIL) {
-    const err = await verifyOidc(request, env, env.PUSH_OIDC_AUDIENCE || request.url);
+  const required = env.PUSH_OIDC_REQUIRED === "true";
+  const auth = request.headers.get("authorization");
+  if (auth || required) {
+    const m = (auth || "").match(/^Bearer\s+(\S+)$/i);
+    const err = m ? await verifyOidc(m[1], env, env.PUSH_OIDC_AUDIENCE || request.url) : "Authorization yok/bozuk";
     if (err) {
       console.log("oidc rejected:", err);
       return new Response("forbidden", { status: 403 });
     }
+  } else {
+    console.log("oidc: token yok (geçiş modu, PUSH_OIDC_REQUIRED != true)");
   }
 
   let n;

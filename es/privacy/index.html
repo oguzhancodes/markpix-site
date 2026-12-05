@@ -36,7 +36,7 @@
   <main class="legal">
     <div class="legal-container">
       <h1>Política de Privacidad</h1>
-      <p class="meta">Última actualización: 4 de diciembre de 2026 · Versión 2.1</p>
+      <p class="meta">Última actualización: 6 de diciembre de 2026 · Versión 2.1</p>
 
       <div class="callout">
         <strong>En breve:</strong> MarkPix mantiene tus fotos y datos de ubicación en tu dispositivo. No los subimos a nuestros servidores. La ubicación se envía a Apple Maps para resolver la dirección. El campo de clima está desactivado por defecto; solo si lo activas en el sello, tu ubicación aproximada (coordenada redondeada a ~1 km) se envía a Open-Meteo para obtener el clima. Las respuestas se procesan solo en tu dispositivo. <em>La versión de Android (Google Play) se describe en la <a href="#sec-14">sección 14</a>.</em>
@@ -133,6 +133,9 @@
 
       <h3>5.4 Clima — Open-Meteo</h3>
       <p>El campo de clima está desactivado por defecto. Solo si lo activas en el sello, tu <strong>ubicación aproximada</strong> (coordenada redondeada a ~1 km) se envía al servicio meteorológico Open-Meteo (open-meteo.com) para obtener la temperatura y el estado del tiempo. No se envía tu coordenada exacta ni se adjunta nombre, correo, identificador del dispositivo u otro identificador. Puedes activar o desactivar el campo de clima en Ajustes → Sello; mientras esté desactivado, tu ubicación no se envía a ningún servicio meteorológico. Términos de Open-Meteo: <a href="https://open-meteo.com/en/terms" target="_blank" rel="noopener">open-meteo.com/en/terms</a></p>
+
+      <h3>5.5 Comprobación de la hora (MarkPix)</h3>
+      <p>Para poder marcar las fotos en las que el reloj del dispositivo pudo haberse cambiado, la app envía, como máximo una vez cada 6 horas al pasar a primer plano, una solicitud sin contenido a nuestro propio endpoint en Cloudflare Workers (markpix-funnel...workers.dev) y lee de la respuesta solo la hora del servidor. No se envían ubicación, fotos, identificadores del dispositivo ni otros datos personales, y no se almacena la dirección IP. Si el campo del clima está activado, la hora de la respuesta del servicio meteorológico se usa con el mismo fin.</p>
 
       <h2 id="sec-6">6. Conservación de datos</h2>
       <ul>
@@ -235,7 +238,7 @@
         <li><strong>Ubicación:</strong> solo se obtiene mientras la pantalla de la cámara está abierta y la app en primer plano. La app no tiene permiso de ubicación en segundo plano.</li>
         <li><strong>Resolución de direcciones:</strong> a través del servicio de direcciones del sistema Android (en dispositivos con Google Play Services, a través de Google). Solo se envían la coordenada y el idioma de la app.</li>
         <li><strong>Clima (Open-Meteo):</strong> si el campo de clima está activado (lo está por defecto en la plantilla Clásico), tu ubicación aproximada (el centro de una celda de una cuadrícula fija de unos 5 km de lado; tu posición real puede estar en cualquier punto de esa celda) se envía por HTTPS a Open-Meteo, sin identificador del dispositivo, ID de publicidad ni cookies. Se desactiva en Ajustes → Sello → Campos visibles; entonces no se envía ninguna consulta meteorológica.</li>
-        <li><strong>Mapa:</strong> el minimapa del sello no está activo por ahora en Android; no se envían solicitudes a proveedores de mapas de terceros (tampoco a Google Maps). Si se activa en el futuro, los mosaicos del mapa vendrán de un servidor propio operado por MarkPix y esta política se actualizará antes.</li>
+        <li><strong>Mapas (Google Maps):</strong> el minimapa del sello y los mapas de la galería y del detalle de la foto se muestran con el Google Maps SDK for Android, a través de Google Play Services. Cuando se muestra un mapa, los datos del área correspondiente se solicitan a Google: para el sello, la coordenada de la foto o de tu ubicación actual y sus alrededores; para los mapas de la galería y de la foto, el área visible en pantalla, a escala de calle. Google también recibe tu dirección IP y los datos técnicos que necesita el SDK (como el nombre del paquete, la clave de API y las versiones del SDK y del dispositivo); se aplica la <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">política de privacidad de Google</a>. La foto en sí, la dirección, las notas, tu nombre o tu correo no se envían a Google. La imagen del mapa del sello incluye el logotipo de Google, tal como exigen las condiciones de Google. El mapa del sello se desactiva en Ajustes → Sello → «Mostrar mapa en sello»; entonces no se envía ninguna solicitud de mapa para el sello. Sin Google Play Services no se muestran mapas ni se envían solicitudes de mapas.</li>
         <li><strong>Compras:</strong> se realizan mediante Google Play Billing. No vemos ni guardamos tus datos de pago.</li>
         <li><strong>Contador de uso anónimo:</strong> un contador de eventos sin identificadores (p. ej., «pantalla de suscripción mostrada») que se envía a nuestro propio punto de acceso en Cloudflare Workers. Solo se guardan totales diarios: ni eventos individuales, ni dirección IP, ni ID de dispositivo o de publicidad, ni ubicación. Se desactiva en Ajustes → Datos y Privacidad.</li>
         <li><strong>Micrófono:</strong> solo para el sonido de los vídeos; el audio se incrusta en el archivo de vídeo y no se envía a ningún servidor. Sin el permiso, los vídeos se graban sin sonido.</li>
